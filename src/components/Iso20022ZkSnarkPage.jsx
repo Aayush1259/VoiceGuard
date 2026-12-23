@@ -3,45 +3,43 @@ import React, { useState } from 'react'
 export function Iso20022ZkSnarkPage() {
   const [activeSection, setActiveSection] = useState('iso') // 'iso' | 'zk'
   const [isoStep, setIsoStep] = useState(1) // 1 to 4
-  const [isZkComputing, setIsZkComputing] = useState(false)
-  const [zkVerified, setZkVerified] = useState(false)
 
   const isoSteps = [
     {
       num: 1,
-      title: 'pacs.008 Initiation',
-      badge: 'pacs.008.001.10',
+      title: 'A payment starts',
+      badge: 'pacs.008',
       color: 'border-slate-300 text-slate-800',
-      desc: 'Customer credit transfer order enters Sound Credit Union core gateway from mobile banking.',
+      desc: 'The member presses Send. Banks pass payment orders to each other as pacs.008 messages.',
     },
     {
       num: 2,
-      title: 'VoiceGuard In-Vault Escrow',
-      badge: 'ACTC / ESCROW_HOLD',
+      title: 'VoiceGuard holds it',
+      badge: 'pacs.002 (ACTC)',
       color: 'border-amber-400 bg-amber-50 text-amber-900',
-      desc: 'Sentry intercepts outbound message. Funds locked in vault; outbound Fedwire dispatch blocked.',
+      desc: 'The idea: the bank keeps the order inside and does not send it on yet.',
     },
     {
       num: 3,
-      title: 'Scam Intercept: camt.056',
-      badge: 'camt.056.001.09 (FRAD)',
+      title: 'Ask for money back',
+      badge: 'camt.056 (FRAD)',
       color: 'border-rose-400 bg-rose-50 text-rose-900',
-      desc: 'Member cancels coerced wire. Automated recall message restores $8,500 to member balance sheet.',
+      desc: 'Only needed if a payment has already gone out. The other bank can say no, which is why pausing first matters.',
     },
     {
       num: 4,
-      title: 'Legitimate Release: pacs.002',
-      badge: 'pacs.002.001.12 (ACCP)',
+      title: 'A real payment goes',
+      badge: 'pacs.002 (ACCP)',
       color: 'border-emerald-400 bg-emerald-50 text-emerald-900',
-      desc: 'Dual acoustic presence sealed. Payment released to Fedwire/FedNow with cryptographic receipt.',
+      desc: 'Both sides have checked, so the bank sends the payment on.',
     },
   ]
 
   const isoXmlPayloads = {
-    1: `<!-- Step 1: Inbound pacs.008 (Payment Initiated) -->
+    1: `<!-- Step 1: the payment order -->
 <FIToFICstmrCdtTrf>
   <GrpHdr>
-    <MsgId>SNDCU-2026-TX8921</MsgId>
+    <MsgId>DEMO-2026-TX8921</MsgId>
     <CreDtTm>2026-10-18T07:14:02Z</CreDtTm>
     <NbOfTxs>1</NbOfTxs>
     <SttlmInf><SttlmMtd>CLRG</SttlmMtd></SttlmInf>
@@ -50,57 +48,42 @@ export function Iso20022ZkSnarkPage() {
     <PmtId><EndToEndId>E2E-ELEANOR-8500</EndToEndId></PmtId>
     <IntrBkSttlmAmt Ccy="USD">8500.00</IntrBkSttlmAmt>
     <Dbtr><Nm>Eleanor Vance</Nm></Dbtr>
-    <Cdtr><Nm>Federal Reserve Vault LLC</Nm></Cdtr>
+    <Cdtr><Nm>Safe Holding Escrow LLC</Nm></Cdtr>
   </CdtTrfTxInf>
 </FIToFICstmrCdtTrf>`,
-    2: `<!-- Step 2: VoiceGuard Sentry Injects Escrow Hold -->
+    2: `<!-- Step 2: held inside the bank -->
 <FIToFIPmtStsRpt>
-  <GrpHdr><MsgId>VG-SENTRY-LOCK-01</MsgId></GrpHdr>
+  <GrpHdr><MsgId>DEMO-HOLD-01</MsgId></GrpHdr>
   <TxInfAndSts>
     <StsId>TX-8921-HOLD</StsId>
-    <TxSts>ACTC</TxSts> <!-- Accepted Technical Validation -->
+    <TxSts>ACTC</TxSts> <!-- Format checked, not sent -->
     <StsRsnInf>
-      <Rsn><Prtry>VOICEGUARD_ESCROW_HOLD</Prtry></Rsn>
-      <AddtlInf>47x Velocity Spike | Outbound Wire Suspended in Vault</AddtlInf>
+      <Rsn><Prtry>DEMO_HOLD</Prtry></Rsn>
+      <AddtlInf>Waiting for both sides to check</AddtlInf>
     </StsRsnInf>
-    <EscrowHoldExpires>2026-10-18T11:14:02Z</EscrowHoldExpires> <!-- 4-Hour Asynch Hold -->
   </TxInfAndSts>
 </FIToFIPmtStsRpt>`,
-    3: `<!-- Step 3: Scam Cancelled -> camt.056 Automated Recall -->
+    3: `<!-- Step 3: asking the other bank to return a payment -->
 <FIToFIPmtCxlReq>
-  <GrpHdr><MsgId>CAMT-056-CANCEL-001</MsgId></GrpHdr>
+  <GrpHdr><MsgId>DEMO-RECALL-01</MsgId></GrpHdr>
   <Undrlyg>
     <TxInf>
       <CxlId>CXL-8921-ELEANOR</CxlId>
       <OrgnlEndToEndId>E2E-ELEANOR-8500</OrgnlEndToEndId>
       <CxlRsnInf>
-        <Rsn><Cd>FRAD</Cd></Rsn> <!-- Reason: Fraudulent Origin / APP Scam -->
-        <AddtlInf>Member Cancelled Post Reality Disclosure. Funds Remain in Sound CU Vault.</AddtlInf>
+        <Rsn><Cd>FRAD</Cd></Rsn> <!-- Reason: fraud -->
+        <AddtlInf>The member reports a scam</AddtlInf>
       </CxlRsnInf>
     </TxInf>
   </Undrlyg>
 </FIToFIPmtCxlReq>`,
-    4: `<!-- Step 4: Verified Transfer -> pacs.002 Settlement Release -->
+    4: `<!-- Step 4: both sides checked, payment accepted -->
 <FIToFIPmtStsRpt>
-  <GrpHdr><MsgId>PACS-002-CLEAR-8921</MsgId></GrpHdr>
+  <GrpHdr><MsgId>DEMO-ACCEPT-01</MsgId></GrpHdr>
   <TxInfAndSts>
-    <TxSts>ACCP</TxSts> <!-- Accepted Customer Profile Settlement -->
-    <AttestationReceipt>
-      <HmacSha256>e7f12a849b2c8e310023d8fa5b921...</HmacSha256>
-      <DeepMarkToF_cm>13.8</DeepMarkToF_cm>
-      <DualPresence>TRUE</DualPresence>
-    </AttestationReceipt>
+    <TxSts>ACCP</TxSts> <!-- Accepted -->
   </TxInfAndSts>
 </FIToFIPmtStsRpt>`,
-  }
-
-  const handleRunZkProof = () => {
-    setIsZkComputing(true)
-    setZkVerified(false)
-    setTimeout(() => {
-      setIsZkComputing(false)
-      setZkVerified(true)
-    }, 1200)
   }
 
   return (
@@ -109,17 +92,14 @@ export function Iso20022ZkSnarkPage() {
       <div className="glass-panel p-6 sm:p-8 rounded-3xl shadow-sm space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
-            Core Protocol & Cryptography Architecture
-          </span>
-          <span className="text-xs font-mono text-slate-600 bg-white px-3 py-1 rounded-full border border-slate-200 shadow-xs">
-            ISO 20022 &bull; ZK-SNARKs (Groth16)
+            Background reading
           </span>
         </div>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          Institutional Settlement Rails & Zero-Knowledge Cryptography
+          How this could fit with real bank messages
         </h2>
         <p className="text-sm text-slate-600 max-w-3xl leading-relaxed">
-          How VoiceGuard intercepts modern instant payment rails (FedNow, RTP, Fedwire) via standard ISO 20022 financial messages, and mathematically guarantees zero voiceprint exposure via client-side zk-SNARK proofs.
+          Many payment systems use a shared message format called ISO 20022. This page shows where a pause could go, and an idea for later. The demo does not send or receive any bank messages.
         </p>
 
         {/* Section Switcher */}
@@ -133,7 +113,7 @@ export function Iso20022ZkSnarkPage() {
             }`}
           >
             <span>🏛️</span>
-            <span>ISO 20022 Banking Rails (pacs.008 & camt.056)</span>
+            <span>Bank messages (ISO 20022)</span>
           </button>
 
           <button
@@ -145,7 +125,7 @@ export function Iso20022ZkSnarkPage() {
             }`}
           >
             <span>🔐</span>
-            <span>ZK-SNARK Zero-Knowledge Mathematics</span>
+            <span>Idea for later: private proofs</span>
           </button>
         </div>
       </div>
@@ -158,14 +138,14 @@ export function Iso20022ZkSnarkPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200">
               <div>
                 <h3 className="font-extrabold text-base text-slate-900">
-                  Interactive ISO 20022 Financial Message Lifecycle
+                  A payment in four messages
                 </h3>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  Click through the steps below to see how VoiceGuard halts wire messages at the core banking interface.
+                  Pick a step to see a shortened example. They are for reading only and leave out required parts.
                 </p>
               </div>
               <span className="text-xs font-mono text-indigo-700 font-bold bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200 shrink-0">
-                Active Step {isoStep} of 4
+                Step {isoStep} of 4
               </span>
             </div>
 
@@ -207,11 +187,11 @@ export function Iso20022ZkSnarkPage() {
               <div className="flex items-center justify-between text-[11px] text-slate-400 pb-2 border-b border-slate-800">
                 <span className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span>ISO 20022 XML Message Inspector</span>
+                  <span>Example message, shortened</span>
                 </span>
                 <span className="text-teal-400 font-bold">{isoSteps[isoStep - 1].badge}</span>
               </div>
-              <pre className="text-[11px] text-emerald-300 leading-relaxed overflow-x-auto py-1">
+              <pre tabIndex={0} aria-label="Example message" className="text-[11px] text-emerald-300 leading-relaxed overflow-x-auto py-1">
                 {isoXmlPayloads[isoStep]}
               </pre>
             </div>
@@ -221,141 +201,82 @@ export function Iso20022ZkSnarkPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="glass-panel p-5 rounded-2xl space-y-2 bg-white/90">
               <span className="text-xl">⚡</span>
-              <h4 className="font-bold text-sm text-slate-900">FedNow & RTP Instant Escrow</h4>
+              <h4 className="font-bold text-sm text-slate-900">Instant payments are quick</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Rather than blind settlement in 3 seconds, high-risk wires are flagged with <code>ACTC</code> technical escrow locks before settlement rails debit the credit union account.
+                They are made to finish in seconds. A pause has to happen before the bank sends the order.
               </p>
             </div>
 
             <div className="glass-panel p-5 rounded-2xl space-y-2 bg-white/90">
               <span className="text-xl">🛑</span>
-              <h4 className="font-bold text-sm text-slate-900">Automated camt.056 Recall</h4>
+              <h4 className="font-bold text-sm text-slate-900">Getting money back is hard</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
-                When Eleanor Vance cancels her coerced transfer, VoiceGuard auto-generates a <code>camt.056</code> message, halting settlement before Fedwire cutoff with 100% fund recovery.
+                A <code>camt.056</code> message only asks. If the money has already been moved on, there may be nothing to return.
               </p>
             </div>
 
             <div className="glass-panel p-5 rounded-2xl space-y-2 bg-white/90">
               <span className="text-xl">📜</span>
-              <h4 className="font-bold text-sm text-slate-900">UCC 4A Audit Signature</h4>
+              <h4 className="font-bold text-sm text-slate-900">A record of the checks</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Releases include an immutable HMAC signature in the <code>pacs.002</code> payload, satisfying UCC Article 4A commercially reasonable security requirements.
+                A real version would need a record of who checked what and when. The demo does not keep one.
               </p>
             </div>
           </div>
         </div>
       )}
 
-      {/* SECTION 2: ZK-SNARK MATHEMATICS */}
+      {/* SECTION 2: PRIVATE PROOFS, AN IDEA FOR LATER */}
       {activeSection === 'zk' && (
         <div className="space-y-6 animate-float">
-          {/* ZK Mathematical Principle Card */}
           <div className="glass-panel p-6 sm:p-7 rounded-3xl shadow-sm space-y-5 bg-white/90">
             <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full border border-teal-200">
-                Zero-Knowledge Proof (Groth16 / BN254)
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-900 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
+                Not built
               </span>
               <h3 className="font-extrabold text-lg sm:text-xl text-slate-900 mt-2">
-                How zk-SNARKs Prove Speech Without Sending Any Voice Data
+                Could the phone prove the words matched without sending the voice?
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                Under <strong>Washington State RCW 19.375</strong> and <strong>BIPA</strong>, transmitting or storing biometric voiceprints creates multi-million dollar class-action liabilities. VoiceGuard solves this mathematically:
+                A zero-knowledge proof lets one side show that a calculation was done correctly without showing the private data that went into it. Here, the phone would check the words itself and send the bank only a short proof. No proof is made anywhere in this demo.
               </p>
             </div>
 
-            {/* Formula Block */}
-            <div className="bg-slate-900 text-white p-5 rounded-2xl space-y-3 font-mono text-xs border border-slate-800">
-              <div className="text-slate-400 text-[11px] pb-1 border-b border-slate-800 flex justify-between">
-                <span>MATHEMATICAL CIRCUIT VERIFICATION</span>
-                <span className="text-teal-400">Curve: BN254 / Pairing-Friendly</span>
-              </div>
-              <div className="space-y-1.5 text-xs text-slate-200">
-                <p>
-                  <strong className="text-teal-400">Public Statement x:</strong>{' '}
-                  <code>x = SHA256(SessionNonce || ChallengeWords || Timestamp)</code>
-                </p>
-                <p>
-                  <strong className="text-amber-400">Private Witness w:</strong>{' '}
-                  <code>w = &#123; PhonemeAudioVector, UltrasonicChirpFSK, DeviceEnclaveSecret &#125;</code>
-                </p>
-                <p>
-                  <strong className="text-indigo-400">Proof Generation:</strong>{' '}
-                  <code>&pi; = (A &isin; &Gopf;1, B &isin; &Gopf;2, C &isin; &Gopf;1) &approx; 128 Bytes</code>
-                </p>
-                <p>
-                  <strong className="text-emerald-400">Pairing Equation:</strong>{' '}
-                  <code>e(A, B) = e(&alpha;, &beta;) &sdot; e(x&gamma;, &delta;) &sdot; e(C, &epsilon;)</code>
-                </p>
-              </div>
-            </div>
-
-            {/* Interactive Client-Side ZK Proof Simulator */}
-            <div className="p-5 bg-teal-50/70 border border-teal-200 rounded-2xl space-y-3">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                  <h4 className="font-bold text-sm text-teal-950">
-                    Live On-Device ZK-SNARK Simulator
-                  </h4>
-                  <p className="text-xs text-teal-800">
-                    Test the client-side cryptographic proof generation and instant ledger verification.
-                  </p>
-                </div>
-
-                <button
-                  onClick={handleRunZkProof}
-                  disabled={isZkComputing}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer shrink-0 ${
-                    isZkComputing
-                      ? 'bg-slate-300 text-slate-500 cursor-not-allowed'
-                      : 'bg-teal-700 hover:bg-teal-800 text-white'
-                  }`}
-                >
-                  {isZkComputing ? '⚡ Computing Circom Circuit...' : '⚡ Generate & Verify Proof'}
-                </button>
-              </div>
-
-              {zkVerified && (
-                <div className="bg-white p-3.5 rounded-xl border border-teal-300 text-xs space-y-2 animate-push-slide">
-                  <div className="flex items-center justify-between text-emerald-800 font-bold">
-                    <span>✓ ZK-SNARK Proof Verified in 1.4ms!</span>
-                    <span className="font-mono text-[10px] bg-emerald-100 px-2 py-0.5 rounded">
-                      Payload: 128 Bytes
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-slate-600 font-sans">
-                    <strong>Zero Voice Data Exposed:</strong> The Sound Credit Union ledger verified mathematical proof of speech match and ultrasonic room loopback. No microphone recording or voiceprint was transmitted across the network.
-                  </p>
-                  <div className="bg-slate-900 text-emerald-400 font-mono text-[10px] p-2 rounded overflow-x-auto">
-                    Proof: 0x4f89b2...e301 | PublicInputs: ["0x7b52...0554"] | Pairing: TRUE
-                  </div>
-                </div>
-              )}
+            <div className="bg-slate-900 text-white p-5 rounded-2xl space-y-2 text-xs border border-slate-800 leading-relaxed">
+              <p>
+                <strong className="text-teal-400">The bank would see:</strong> the words it asked for, the time, and the proof.
+              </p>
+              <p>
+                <strong className="text-amber-400">The phone would keep private:</strong> the sound of the voice.
+              </p>
+              <p>
+                <strong className="text-indigo-300">The bank would learn:</strong> that the check was run on some recording and passed.
+              </p>
             </div>
           </div>
 
-          {/* 3 Pillars of ZK Privacy */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="glass-panel p-5 rounded-2xl space-y-2 bg-white/90">
-              <span className="text-xl">🔏</span>
-              <h4 className="font-bold text-sm text-slate-900">Zero Biometric Storage</h4>
+              <span className="text-xl">❓</span>
+              <h4 className="font-bold text-sm text-slate-900">What it would not prove</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Zero audio vectors are enrolled or retained. Sound CU maintains mathematical immunity under Illinois BIPA and Washington RCW 19.375.
+                It would not show that the recording came from a live person. A played-back or made-up voice could pass the same check.
               </p>
             </div>
 
             <div className="glass-panel p-5 rounded-2xl space-y-2 bg-white/90">
               <span className="text-xl">📱</span>
-              <h4 className="font-bold text-sm text-slate-900">On-Device Edge Prover</h4>
+              <h4 className="font-bold text-sm text-slate-900">Is it quick enough?</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Proof computation executes directly on the smartphone (Apple Neural Engine / WebAssembly) in &lt;1.2 seconds without GPU cloud costs.
+                Turning speech recognition into a proof takes a lot of work for a phone. We have not measured it.
               </p>
             </div>
 
             <div className="glass-panel p-5 rounded-2xl space-y-2 bg-white/90">
-              <span className="text-xl">🏛️</span>
-              <h4 className="font-bold text-sm text-slate-900">Instant Ledger Verification</h4>
+              <span className="text-xl">💡</span>
+              <h4 className="font-bold text-sm text-slate-900">A simpler first step</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Sound Credit Union's ledger verifies the 128-byte proof in under 2 milliseconds, enabling instant wire clearance with zero float drag.
+                Check the words on the phone, send only a yes or no, and keep no recording.
               </p>
             </div>
           </div>

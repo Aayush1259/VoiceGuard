@@ -5,12 +5,12 @@ export function Header() {
   const { activeTab, setActiveTab, resetDemo } = useVoiceGuardStore()
 
   const tabs = [
-    { id: 'demo', label: 'Live Demo' },
-    { id: 'checks', label: 'The 4 Checks' },
-    { id: 'isozk', label: 'ISO 20022 & ZK' },
-    { id: 'business', label: 'Business Models' },
-    { id: 'usecases', label: 'Personas' },
-    { id: 'privacy', label: 'Privacy & Legal' },
+    { id: 'demo', label: 'Demo' },
+    { id: 'checks', label: 'The 4 checks' },
+    { id: 'isozk', label: 'Bank messages' },
+    { id: 'business', label: 'Where it fits' },
+    { id: 'usecases', label: 'The stories' },
+    { id: 'privacy', label: 'Privacy and law' },
   ]
 
   return (
@@ -20,12 +20,12 @@ export function Header() {
           {/* Clean Left Brand */}
           <div className="flex items-center gap-3 shrink-0">
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-700 to-emerald-800 flex items-center justify-center text-white font-extrabold text-sm shadow-sm">
-              S
+              V
             </div>
             <div className="flex items-center gap-2">
-              <span className="hidden sm:inline text-sm font-extrabold text-slate-900 tracking-tight">Sound Credit Union</span>
+              <span className="text-sm font-extrabold text-slate-900 tracking-tight">VoiceGuard</span>
               <span className="text-xs font-mono font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full border border-teal-200/70">
-                VoiceGuard
+                Student demo
               </span>
             </div>
           </div>
@@ -52,9 +52,9 @@ export function Header() {
 
           {/* Clean Right Actions */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-medium border border-emerald-200/60">
+            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-medium border border-emerald-200/60">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span className="hidden sm:inline">Active</span>
+              <span className="hidden sm:inline">Demo</span>
             </div>
 
             <button

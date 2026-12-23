@@ -4,67 +4,63 @@ export function PreSettlementChecksPage() {
   const checks = [
     {
       num: '01',
-      title: 'Sentry Behavioral Scoring',
-      timing: '<15ms Pre-Auth',
-      headline: 'Vault Hold Engaged Before Core Settlement',
+      title: 'Hold the payment',
+      timing: 'Before sending',
       icon: '⚡',
       badgeColor: 'bg-amber-100 text-amber-900 border-amber-300',
-      stat: '47x Velocity Spike',
-      statSub: 'Detected on account wire history',
+      stat: 'Every transfer is held',
+      statSub: 'The demo does not score risk yet',
       chips: [
-        'Payee Novelty: Destination account under 48 hours old',
-        'Coercion Pattern: High round amount ($8,500)',
-        'Settlement Status: Vault escrow lock engaged',
+        'The idea: hold only transfers that look unusual',
+        'Signs could be a new recipient, a large amount or a recent password reset',
+        'A points system is written in the code but not connected',
       ],
-      takeaway: 'Payment is held in Sound Credit Union vault before funds touch Fedwire or FedNow.',
+      takeaway: 'How often it would hold a normal payment by mistake.',
     },
     {
       num: '02',
-      title: 'In-App Spoken Challenge',
-      timing: '60s Single-Use Nonce',
-      headline: 'Fresh 3-Word Random Phonetic Verification',
+      title: 'Say three words',
+      timing: 'Sender',
       icon: '🎙️',
       badgeColor: 'bg-teal-100 text-teal-900 border-teal-300',
-      stat: '3 Random Words',
-      statSub: 'harbor • violet • seven',
+      stat: 'Always the same words',
+      statSub: 'harbor, violet, seven',
       chips: [
-        'Disrupts Phone Call: Forces scammer line to mute',
-        'System 2 Switch: Wakes conscious critical thinking',
-        'Burned Nonce: Single-use token expires in 60s',
+        'The idea: saying unexpected words interrupts the scammer on the phone',
+        'A real version would pick new words each time and let them expire',
+        'People who cannot speak can tap the words',
       ],
-      takeaway: 'Replaces easily coached SMS codes with active speech that disrupts telephone scam trances.',
+      takeaway: 'Whether it really makes people stop, or whether a scammer can talk them through it.',
     },
     {
       num: '03',
-      title: 'DeepMark Ultrasonic Watermark',
-      timing: 'Physical Acoustic Loopback',
-      headline: 'Defeats AI Voice Clones & Soundboards',
+      title: 'Sound check',
+      timing: 'Future idea',
       icon: '🔒',
       badgeColor: 'bg-indigo-100 text-indigo-900 border-indigo-300',
-      stat: '18.5kHz Ultrasound',
-      statSub: 'Physical room acoustic loop verified',
+      stat: 'No sound is played',
+      statSub: 'The microphone is never used',
       chips: [
-        'Hardware Attestation: Proves physical phone mic capture',
-        'Anti-Injector: Rejects virtual soundboard audio drivers',
-        'Zero Storage: Erased from RAM in under 500ms',
+        'The idea: the phone plays a high tone and listens for it',
+        'The timing could suggest that the voice is close to the phone',
+        'It would not prove that a voice is human',
       ],
-      takeaway: 'Mathematically proves live human vocal cords vibrated the physical microphone.',
+      takeaway: 'Whether phones can do this reliably, and how easily it can be fooled.',
     },
     {
       num: '04',
-      title: 'Cognitive Reality Disclosure',
-      timing: 'Pre-Release Interruption',
-      headline: 'Unmissable Counterparty Transparency',
+      title: 'Show who is being paid',
+      timing: 'Before release',
       icon: '🛑',
       badgeColor: 'bg-rose-100 text-rose-900 border-rose-300',
-      stat: '81% Cancel Rate',
-      statSub: 'Victims cancel once the spell is broken',
+      stat: 'Real name on screen',
+      statSub: 'The sender can cancel or approve',
       chips: [
-        'True Destination: Displays out-of-state recipient LLC',
-        'Anti-Safe-Vault: "Sound CU will never ask you to move funds"',
-        '1-Tap Recall: Instant escrow cancellation with zero penalty',
+        'Shows the name behind the account',
+        'Warns about common stories, such as a "safe vault"',
+        'Only the sender can release the money',
       ],
-      takeaway: 'Shatters the illusion of speaking with the bank. Member cancels and keeps their savings.',
+      takeaway: 'How many people cancel a scam, and how many cancel a real payment.',
     },
   ]
 
@@ -74,14 +70,14 @@ export function PreSettlementChecksPage() {
       <div className="glass-panel p-6 sm:p-8 rounded-3xl shadow-sm space-y-2">
         <div className="flex items-center gap-2">
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
-            Multi-Layer Defense Architecture
+            The idea in four steps
           </span>
         </div>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          How VoiceGuard Stops Scams Before Money Moves
+          What happens between Send and the money leaving
         </h2>
         <p className="text-sm text-slate-600 max-w-2xl leading-relaxed">
-          Traditional banks authenticate only the login. VoiceGuard introduces a 4-tier checkpoint that validates human intent, acoustic hardware reality, and counterparty truth.
+          Each card shows the idea, what the demo really does, and what we do not know yet. None of it has been tested with real people.
         </p>
       </div>
 
@@ -117,7 +113,7 @@ export function PreSettlementChecksPage() {
                   <div className="text-xs text-slate-600 font-medium">{chk.statSub}</div>
                 </div>
                 <span className={`text-[10px] font-bold font-mono px-2.5 py-1 rounded-full border ${chk.badgeColor}`}>
-                  Active
+                  Acted out
                 </span>
               </div>
 
@@ -134,7 +130,7 @@ export function PreSettlementChecksPage() {
 
             {/* Bottom Takeaway */}
             <div className="pt-3 border-t border-slate-100 text-xs text-teal-900 font-medium bg-teal-50/70 p-3 rounded-2xl border border-teal-100">
-              <span className="text-teal-800 font-bold block text-[10px] uppercase font-mono mb-0.5">Key Advantage:</span>
+              <span className="text-teal-800 font-bold block text-[10px] uppercase font-mono mb-0.5">Still to test:</span>
               {chk.takeaway}
             </div>
           </div>
@@ -145,23 +141,23 @@ export function PreSettlementChecksPage() {
       <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-7 sm:p-8 rounded-3xl shadow-xl space-y-4">
         <div className="flex items-center gap-2.5 text-teal-400 font-bold text-base sm:text-lg">
           <span className="text-xl">⏳</span>
-          <span>Do Both Users Have to Verify at the Exact Same Second?</span>
+          <span>Do both people have to be there at the same time?</span>
         </div>
         <p className="text-sm text-slate-300 leading-relaxed max-w-3xl">
-          <strong>No. VoiceGuard is Asynchronous-First:</strong> The sender verifies immediately in 15 seconds. Funds enter an <strong>Asynchronous 4-Hour Protective Vault Hold</strong>. The recipient verifies when they are free. Funds remain 100% secure in Sound Credit Union until both sides verify.
+          <strong>No.</strong> The sender checks right away. The payment then waits for up to 4 hours, so the recipient can answer when free. The 4 hours are our choice for the demo.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2 text-xs">
           <div className="p-4 bg-slate-800/80 rounded-2xl border border-slate-700 space-y-1">
-            <span className="font-bold text-teal-300 text-sm block">1. Sender Verifies Now</span>
-            <p className="text-slate-400 leading-relaxed">Eleanor reads the 3 words and completes her side in 15 seconds.</p>
+            <span className="font-bold text-teal-300 text-sm block">1. The sender checks now</span>
+            <p className="text-slate-400 leading-relaxed">Eleanor says the three words, or taps them.</p>
           </div>
           <div className="p-4 bg-slate-800/80 rounded-2xl border border-slate-700 space-y-1">
-            <span className="font-bold text-amber-300 text-sm block">2. 4-Hour Vault Escrow</span>
-            <p className="text-slate-400 leading-relaxed">Money stays safe in Sound CU vault; recipient has 4 hours to verify.</p>
+            <span className="font-bold text-amber-300 text-sm block">2. The payment waits</span>
+            <p className="text-slate-400 leading-relaxed">The money stays in the account while the recipient answers.</p>
           </div>
           <div className="p-4 bg-slate-800/80 rounded-2xl border border-slate-700 space-y-1">
-            <span className="font-bold text-emerald-300 text-sm block">3. 1-Tap Cancellation</span>
-            <p className="text-slate-400 leading-relaxed">Sender can cancel anytime with zero penalty if fraud is suspected.</p>
+            <span className="font-bold text-emerald-300 text-sm block">3. The sender can cancel</span>
+            <p className="text-slate-400 leading-relaxed">The sender can stop the payment at any point before release.</p>
           </div>
         </div>
       </div>

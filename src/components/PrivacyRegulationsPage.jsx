@@ -5,106 +5,106 @@ export function PrivacyRegulationsPage() {
   const [activeFaq, setActiveFaq] = useState(null)
 
   const subTabs = [
-    { id: 'zero-audio', label: 'Zero Audio Retention', icon: '🛡️' },
-    { id: 'comparison', label: 'Voice vs. OTP & Biometrics', icon: '⚖️' },
-    { id: 'crypto', label: 'Cryptography Pipeline', icon: '🔒' },
-    { id: 'bank-law', label: 'Bank Economics & Laws', icon: '🏛️' },
+    { id: 'zero-audio', label: 'No recordings', icon: '🛡️' },
+    { id: 'comparison', label: 'Compared with codes', icon: '⚖️' },
+    { id: 'crypto', label: 'Security plan', icon: '🔒' },
+    { id: 'bank-law', label: 'Laws and questions', icon: '🏛️' },
   ]
 
   const comparison = [
     {
-      method: 'SMS / Text OTP Code',
+      method: 'Text message code',
       icon: '💬',
-      pros: 'Familiar, fast, works on any cell phone.',
-      cons: 'Vulnerable to SIM swaps and coaching. Scammers say: "Read me the 6 digits you just got."',
-      scamDefense: '❌ 0% Defense (Victims read codes aloud)',
-      statusColor: 'text-rose-700 bg-rose-50 border-rose-200',
+      pros: 'Familiar and works on any phone.',
+      cons: 'A caller can ask the member to read the code out. Phone numbers can also be stolen.',
+      scamDefense: 'Weak',
+      statusColor: 'text-rose-800 bg-rose-50 border-rose-200',
     },
     {
-      method: 'Email Verification Code',
+      method: 'Email code',
       icon: '✉️',
-      pros: 'Independent of cellular carrier or SIM card.',
-      cons: 'Victims open their inbox and read the code to the criminal while still on the call.',
-      scamDefense: '❌ 0% Defense (Easily bypassed by coached victims)',
-      statusColor: 'text-rose-700 bg-rose-50 border-rose-200',
+      pros: 'Does not depend on the phone number.',
+      cons: 'A caller can ask for this code too.',
+      scamDefense: 'Weak',
+      statusColor: 'text-rose-800 bg-rose-50 border-rose-200',
     },
     {
-      method: 'Pattern / PIN Code',
+      method: 'PIN or pattern',
       icon: '🔢',
-      pros: 'Offline, fast, no carrier required.',
-      cons: 'Victims already know their PIN and readily enter it when coached by the scammer.',
-      scamDefense: '❌ Blind to Manipulation',
-      statusColor: 'text-amber-800 bg-amber-50 border-amber-200',
+      pros: 'Quick and works offline.',
+      cons: 'The member knows it and can be told to type it in.',
+      scamDefense: 'Weak',
+      statusColor: 'text-rose-800 bg-rose-50 border-rose-200',
     },
     {
-      method: 'Biometrics Only (Face ID)',
+      method: 'Face or fingerprint',
       icon: '👤',
-      pros: 'Instant (0.2s), secure against stolen devices.',
-      cons: 'Proves WHO holds the phone, but CANNOT detect psychological coercion. Scammer says: "Look at camera to verify safety."',
-      scamDefense: '❌ Blind to Coercion',
-      statusColor: 'text-amber-800 bg-amber-50 border-amber-200',
+      pros: 'Quick, and helps if a phone is stolen.',
+      cons: 'Shows who is holding the phone, not whether someone is pressuring them.',
+      scamDefense: 'Weak',
+      statusColor: 'text-rose-800 bg-rose-50 border-rose-200',
     },
     {
-      method: 'VoiceGuard Spoken Challenge',
+      method: 'Three spoken words (our idea)',
       icon: '🎙️',
-      pros: 'Breaks active scam calls, forces System 2 cognitive thinking, verifies physical mic presence.',
-      cons: 'Takes ~10–15 seconds to speak 3 random words.',
-      scamDefense: '✓ 81% Scam Reduction Rate',
-      statusColor: 'text-emerald-800 bg-emerald-50 border-emerald-200 font-bold',
+      pros: 'May interrupt the call and give the member a moment to think.',
+      cons: 'Takes longer. A scammer may talk the member through it.',
+      scamDefense: 'Not tested',
+      statusColor: 'text-amber-900 bg-amber-50 border-amber-200',
     },
     {
-      method: 'VoiceGuard Visual Fallback',
+      method: 'Tapping the words (our idea)',
       icon: '♿',
-      pros: '100% ADA compliant. Fast, silent, usable when sick, mute, or in public.',
-      cons: 'Requires device hardware re-authentication (Face ID) + interactive random sequence matching.',
-      scamDefense: '✓ Fully Protected (Hardware re-auth)',
-      statusColor: 'text-teal-800 bg-teal-50 border-teal-200 font-bold',
+      pros: 'Works for people who cannot speak or are somewhere noisy.',
+      cons: 'Less of an interruption than speaking.',
+      scamDefense: 'Not tested',
+      statusColor: 'text-amber-900 bg-amber-50 border-amber-200',
     },
   ]
 
   const regulations = [
     {
-      title: 'CFPB Regulation E (12 CFR Part 1005)',
-      badge: 'Federal Consumer Protection',
-      summary: 'Mandates refunds for unauthorized transactions (hacks), but DOES NOT cover authorized transfers when the member was tricked into sending money.',
-      voiceGuardRole: 'Holds funds in vault escrow before settlement, preventing irreversible member loss.',
+      title: 'Regulation E (12 CFR Part 1005)',
+      badge: 'Federal',
+      summary: 'Protects people when someone else moves money from their account without permission. Payments a member was tricked into sending are often not covered.',
+      voiceGuardRole: 'Pausing before the money leaves matters more when a refund is unlikely.',
     },
     {
-      title: 'Uniform Commercial Code (UCC) Article 4A',
-      badge: 'Wire & Commercial Law',
-      summary: 'Credit unions are shielded from wire dispute liability only if using a commercially reasonable security procedure.',
-      voiceGuardRole: 'Establishes a dual-party acoustic verification standard exceeding basic SMS OTPs.',
+      title: 'UCC Article 4A',
+      badge: 'Wire transfers',
+      summary: 'Covers many wire transfers between businesses and banks. Part of it asks whether the bank used a commercially reasonable security procedure.',
+      voiceGuardRole: 'We do not know whether these checks would count as one.',
     },
     {
-      title: 'WA Biometric Privacy Act (RCW 19.375)',
-      badge: 'Washington State Privacy',
-      summary: 'Restricts the capture and permanent storage of biometric identifiers without consent.',
-      voiceGuardRole: 'Design goal: no audio is kept. Audio is purged from RAM in <500ms. No biometric voiceprints are enrolled.',
+      title: 'Washington RCW 19.375',
+      badge: 'Washington',
+      summary: 'Limits adding biometric identifiers, such as voiceprints, to a database without notice and consent.',
+      voiceGuardRole: 'The plan is to make no voiceprints and keep no recordings.',
     },
     {
-      title: 'Federal Wiretap Act & State 2-Party Consent',
-      badge: 'Communications Law',
-      summary: 'Prohibits recording phone conversations without two-party consent.',
-      voiceGuardRole: 'VoiceGuard NEVER records phone calls. Audio is captured only when the member presses the app microphone.',
+      title: 'Call recording laws',
+      badge: 'Federal and state',
+      summary: 'Federal law generally needs one person on a call to agree to a recording. Washington generally needs everyone.',
+      voiceGuardRole: 'The idea never listens to phone calls. It would only hear words said to the app.',
     },
   ]
 
   const faqs = [
     {
-      q: 'Are we recording the member’s phone calls?',
-      a: 'Absolutely NOT. VoiceGuard has zero access to cellular or VoIP phone calls. We do not tap, intercept, or record any phone conversations. The ONLY time audio is captured is when the member explicitly presses the "Hold & Read Aloud" button inside the Sound Credit Union app to speak the 3 challenge words.',
+      q: 'Does this demo record me?',
+      a: 'No. It never asks for the microphone, and nothing you do is sent to a server. The moving sound bars are a drawing.',
     },
     {
-      q: 'Isn’t storing members’ voices a legal risk and an infringement on personal freedom?',
-      a: 'Yes, storing permanent voice recordings or biometric voiceprint databases is a massive legal, privacy, and civil-liberties liability under state privacy laws (such as WA RCW 19.375 and Illinois BIPA). THAT IS WHY VOICEGUARD DOES NOT STORE VOICE DATA. We operate on a Zero-Audio Retention architecture: audio is analyzed in temporary volatile device RAM, transcribed to check the 3 words, and purged within 500 milliseconds. No WAV/MP3 files are written to disk, and no voiceprints are retained on any server. Only a cryptographic confirmation hash is saved for bank audit compliance.',
+      q: 'Would a real version keep recordings of members?',
+      a: 'The plan is no. The phone would check the three words and then delete the sound. That is a design goal, and nobody has built or checked it yet.',
     },
     {
-      q: 'Why not just let the user choose SMS, email, or a PIN code instead of voice?',
-      a: 'Members CAN choose between Voice Challenge and our Accessible Visual Fallback! However, standard SMS OTPs and email codes have failed completely in the real world: in 92% of phone impersonation scams, the scammer coaches the victim to read the 6-digit SMS code right over the phone ("To prove you are speaking with fraud prevention, read me the code you just got"). Scammers cannot defeat the spoken challenge because speaking unexpected words forces cognitive awareness and breaks the active scam call.',
+      q: 'Why not just send a code?',
+      a: 'A caller can ask the member to read a code out loud. Saying unexpected words may make the member stop and think. We have not tested whether it does.',
     },
     {
-      q: 'What if a member is mute, sick with laryngitis, or in a noisy public library?',
-      a: 'Every member can tap "Cannot Speak / Noisy Room" to switch immediately to the Accessible Visual Flow. They complete an interactive randomized word tap verified by hardware biometrics (Face ID/Touch ID in the phone’s Secure Enclave). This guarantees 100% accessibility without creating a security hole.',
+      q: 'What if someone cannot speak?',
+      a: 'They can tap the words in order instead. We have not tested this with people who would need it.',
     },
   ]
 
@@ -114,14 +114,14 @@ export function PrivacyRegulationsPage() {
       <div className="glass-panel p-6 sm:p-8 rounded-3xl shadow-sm space-y-2">
         <div className="flex items-center gap-2">
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
-            Compliance & Privacy Architecture
+            Design goals
           </span>
         </div>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          Privacy, Cryptography & Legal Framework
+          Privacy and law
         </h2>
         <p className="text-sm text-slate-600 max-w-3xl leading-relaxed">
-          The laws this prototype was designed around. These are design goals. No lawyer or regulator has reviewed them.
+          What a real version should do. None of this is built, and no lawyer or regulator has reviewed it.
         </p>
 
         {/* Clean Sub-Tab Switcher - Solves Crowding! */}
@@ -152,10 +152,10 @@ export function PrivacyRegulationsPage() {
           <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-7 sm:p-8 rounded-3xl shadow-lg space-y-4">
             <div className="flex items-center gap-2.5 text-emerald-400 font-bold text-base sm:text-lg">
               <span className="text-2xl">🛡️</span>
-              <span>Zero Audio Retention Protocol</span>
+              <span>The goal: keep no recordings</span>
             </div>
             <p className="text-sm text-slate-300 leading-relaxed max-w-3xl">
-              Storing voice recordings or permanent biometric templates creates massive legal and privacy liabilities under Washington RCW 19.375 and UCC 4A. <strong>VoiceGuard avoids this entirely through ephemeral, zero-retention processing.</strong>
+              A stored voice can leak, and a person cannot change it like a password. A real version should not keep one. <strong>This demo never turns on the microphone, so there is nothing to keep.</strong>
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3">
@@ -163,9 +163,9 @@ export function PrivacyRegulationsPage() {
                 <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm">
                   1
                 </div>
-                <h4 className="font-bold text-white text-sm">Volatile RAM Only</h4>
+                <h4 className="font-bold text-white text-sm">Check on the phone</h4>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Audio buffers exist solely in temporary volatile device RAM for under 500ms. No .wav or .mp3 files are ever written to disk.
+                  The phone would listen for the three words, then delete the sound without saving a file.
                 </p>
               </div>
 
@@ -173,9 +173,9 @@ export function PrivacyRegulationsPage() {
                 <div className="w-8 h-8 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center font-bold text-sm">
                   2
                 </div>
-                <h4 className="font-bold text-white text-sm">Zero Stored Voiceprints</h4>
+                <h4 className="font-bold text-white text-sm">Make no voiceprints</h4>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  We do NOT enroll members in a biometric database. There are no stored voice vectors. We only verify the 3 spoken words.
+                  It would check what was said, not who said it.
                 </p>
               </div>
 
@@ -183,9 +183,9 @@ export function PrivacyRegulationsPage() {
                 <div className="w-8 h-8 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-sm">
                   3
                 </div>
-                <h4 className="font-bold text-white text-sm">Cryptographic Receipt</h4>
+                <h4 className="font-bold text-white text-sm">Send only the result</h4>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  The credit union core ledger receives only a 350-byte HMAC-SHA256 audit hash. Zero audio data can ever be leaked or subpoenaed.
+                  The bank would get a signed yes or no with the time, and no sound.
                 </p>
               </div>
             </div>
@@ -198,21 +198,21 @@ export function PrivacyRegulationsPage() {
         <div className="glass-panel p-6 sm:p-8 rounded-3xl shadow-sm space-y-5 bg-white/90 animate-float">
           <div>
             <h3 className="font-extrabold text-lg text-slate-900">
-              Why Voice? Complete Comparison Across Authentication Methods
+              How it compares when someone is being coached
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
-              Why traditional SMS OTPs and device biometrics fail against phone impersonation scams.
+              This is our own judgement for one case: a scammer is on the phone, telling the member what to do. It is not test data.
             </p>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Comparison table">
             <table className="w-full text-left text-xs sm:text-sm border-collapse">
               <thead>
                 <tr className="border-b border-slate-200 text-slate-600 font-mono text-xs bg-slate-50">
                   <th className="py-3 px-3 rounded-l-xl">Method</th>
-                  <th className="py-3 px-3">Pros</th>
-                  <th className="py-3 px-3">Vulnerabilities</th>
-                  <th className="py-3 px-3 rounded-r-xl">Scam Defense</th>
+                  <th className="py-3 px-3">Good at</th>
+                  <th className="py-3 px-3">Problem</th>
+                  <th className="py-3 px-3 rounded-r-xl">Against coaching</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-slate-700">
@@ -244,49 +244,49 @@ export function PrivacyRegulationsPage() {
         <div className="bg-slate-900 text-white p-7 sm:p-8 rounded-3xl shadow-lg space-y-6 animate-float">
           <div>
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-teal-400 bg-teal-950 px-3 py-1 rounded-full border border-teal-800">
-              Cryptographic Protocol
+              Not built
             </span>
             <h3 className="font-extrabold text-xl text-white mt-2">
-              End-to-End Cryptographic Security Pipeline
+              Security a real version would need
             </h3>
             <p className="text-xs sm:text-sm text-slate-400 mt-1">
-              How data is encrypted, decoded, and attested from vocal cords to the core banking ledger.
+              A list of plans. None of these are in the demo.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
             <div className="p-5 bg-slate-800/80 rounded-2xl border border-slate-700 space-y-2">
-              <span className="font-bold text-emerald-400 text-sm block">1. mTLS 1.3 & Certificate Pinning</span>
+              <span className="font-bold text-emerald-400 text-sm block">1. A protected connection</span>
               <p className="text-slate-300 leading-relaxed">
-                Mutual TLS with ephemeral Diffie-Hellman keys (ECDHE). Pinned X.509 certificates prevent Man-in-the-Middle and rogue Wi-Fi interception.
+                Encrypt everything between the phone and the bank, with both sides proving who they are (mutual TLS).
               </p>
             </div>
 
             <div className="p-5 bg-slate-800/80 rounded-2xl border border-slate-700 space-y-2">
-              <span className="font-bold text-teal-400 text-sm block">2. CSPRNG Challenge Encoding</span>
+              <span className="font-bold text-teal-400 text-sm block">2. New words each time</span>
               <p className="text-slate-300 leading-relaxed">
-                Cryptographically Secure Pseudo-Random Number Generator draws 256-bit entropy mapped to a 60-second TTL single-use nonce.
+                Pick the words with a secure random generator, use them once, and let them expire after about a minute.
               </p>
             </div>
 
             <div className="p-5 bg-slate-800/80 rounded-2xl border border-slate-700 space-y-2">
-              <span className="font-bold text-indigo-400 text-sm block">3. Phonetic Decoding & Zeroization</span>
+              <span className="font-bold text-indigo-400 text-sm block">3. Delete the sound</span>
               <p className="text-slate-300 leading-relaxed">
-                On-device acoustic analysis matches spoken phonemes. The temporary audio buffer is overwritten with zeros in under 500ms.
+                Check the words on the phone, then clear the sound from memory.
               </p>
             </div>
 
             <div className="p-5 bg-slate-800/80 rounded-2xl border border-slate-700 space-y-2">
-              <span className="font-bold text-purple-400 text-sm block">4. DeepMark Ultrasonic Watermark</span>
+              <span className="font-bold text-purple-400 text-sm block">4. The sound check</span>
               <p className="text-slate-300 leading-relaxed">
-                Speaker plays an inaudible 18.5kHz FSK ultrasound tone captured by the physical mic, proving room presence and blocking AI audio injection.
+                Play a high tone and listen for it, to suggest that the voice is nearby. This may not work on every phone, and could be fooled.
               </p>
             </div>
 
             <div className="col-span-1 md:col-span-2 p-5 bg-slate-800/80 rounded-2xl border border-slate-700 space-y-2">
-              <span className="font-bold text-amber-400 text-sm block">5. At-Rest AES-256-GCM & Audit Hash</span>
+              <span className="font-bold text-amber-400 text-sm block">5. A record that shows changes</span>
               <p className="text-slate-300 leading-relaxed">
-                Only a 350-byte HMAC-SHA256 signature is stored in Sound Credit Union's core database. Zero audio files exist on any server.
+                Sign each result, so a later change can be noticed. Store no sound with it.
               </p>
             </div>
           </div>
@@ -300,25 +300,25 @@ export function PrivacyRegulationsPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="glass-panel p-5 rounded-2xl space-y-2 bg-white/90">
               <span className="text-xl">🏦</span>
-              <h4 className="font-bold text-sm text-slate-900">100% Bank Sovereignty</h4>
+              <h4 className="font-bold text-sm text-slate-900">The bank decides</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Sound CU fraud analysts configure hold limits, review edge cases, and control vault escrow gates with zero vendor lock-in.
+                Bank staff should set what gets held and look at the unclear cases.
               </p>
             </div>
 
             <div className="glass-panel p-5 rounded-2xl space-y-2 bg-white/90">
               <span className="text-xl">💾</span>
-              <h4 className="font-bold text-sm text-slate-900">Zero Audio Storage Cost</h4>
+              <h4 className="font-bold text-sm text-slate-900">Less to store</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
-                No petabyte audio databases. 1,000,000 transactions require only 350 MB of audit logs inside existing PostgreSQL core ledgers.
+                With no recordings, there is only a small record for each check.
               </p>
             </div>
 
             <div className="glass-panel p-5 rounded-2xl space-y-2 bg-white/90">
               <span className="text-xl">📈</span>
-              <h4 className="font-bold text-sm text-slate-900">High Economic ROI</h4>
+              <h4 className="font-bold text-sm text-slate-900">Cost is unknown</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Saves $150–$400 per wire in avoided triage, legal disputes, and chargebacks. Verification costs &lt;$0.002 per transaction.
+                We have not worked out what this would cost or save. Holding honest payments has a cost too.
               </p>
             </div>
           </div>
@@ -334,11 +334,11 @@ export function PrivacyRegulationsPage() {
                   </span>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  <strong>Regulation:</strong> {r.summary}
+                  <strong>In short:</strong> {r.summary}
                 </p>
                 <div className="pt-2 border-t border-slate-100">
                   <p className="text-xs text-teal-900 bg-teal-50/80 p-2.5 rounded-xl border border-teal-100 leading-relaxed">
-                    <strong>VoiceGuard Compliance:</strong> {r.voiceGuardRole}
+                    <strong>For this idea:</strong> {r.voiceGuardRole}
                   </p>
                 </div>
               </div>
@@ -348,7 +348,7 @@ export function PrivacyRegulationsPage() {
           {/* FAQs Accordion */}
           <div className="glass-panel p-6 sm:p-7 rounded-3xl space-y-3 bg-white/90">
             <h4 className="font-bold text-sm sm:text-base text-slate-900">
-              Frequently Asked Questions (Executive & Compliance)
+              Questions
             </h4>
             <div className="space-y-2 text-xs">
               {faqs.map((faq, idx) => {

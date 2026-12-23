@@ -1,5 +1,5 @@
 /**
- * Sound Credit Union Member Personas (M1001–M1004) and Legitimate Look-Alike.
+ * Made-up Member Personas (M1001–M1004) and Legitimate Look-Alike.
  * Models authorized push scams, check fraud, legitimate remodels, and account takeovers.
  */
 export const PERSONAS = [
@@ -9,13 +9,13 @@ export const PERSONAS = [
     role: 'Anchor Persona: Older Member',
     memberSince: '2008 (18 yrs)',
     scenarioType: 'Impersonation Scam (Manipulated)',
-    description: 'Scammer posing as Sound CU Fraud Dept demanding urgent transfer of $8,500 to a "Safe Vault".',
+    description: 'A caller pretends to be from the bank and tells Eleanor to move $8,500 to a "safe vault" right away.',
     transferAmount: 8500,
     recipient: 'Safe Holding Escrow LLC',
     rail: 'Wire Transfer',
     baselineAvg: 180,
     signals: ['firstTimeRecipient', 'amountAboveNormal', 'roundUrgentAmount'],
-    expectedOutcome: 'Amber / Red -> VoiceGuard Dual Verification catches discrepancy -> Scam Blocked',
+    expectedOutcome: 'The transfer is held, both sides check, and Eleanor sees who is really being paid. In this story, Eleanor cancels.',
     avatar: '👵'
   },
   {
@@ -24,13 +24,13 @@ export const PERSONAS = [
     role: 'Anchor Persona: College Student',
     memberSince: '2024 (2 yrs)',
     scenarioType: 'Fake Employment Scam (Deceived)',
-    description: 'Offered remote job, instructed to transfer $1,800 to "equipment vendor" via instant rail.',
+    description: 'A remote "employer" sends Marcus a check and asks for $1,800 to go to an equipment seller.',
     transferAmount: 1800,
     recipient: 'FastTech Logistics',
     rail: 'Instant Rail (FedNow)',
     baselineAvg: 65,
     signals: ['firstTimeRecipient', 'amountAboveNormal', 'rapidRepeat'],
-    expectedOutcome: 'Amber -> VoiceGuard challenge alerts member before balance wiped',
+    expectedOutcome: 'The app asks what the money is for, then explains how fake check scams work. In this story, Marcus cancels.',
     avatar: '🎓'
   },
   {
@@ -39,13 +39,13 @@ export const PERSONAS = [
     role: 'Legitimate Look-Alike Member',
     memberSince: '2015 (11 yrs)',
     scenarioType: 'Legitimate Home Renovation (False Positive Test)',
-    description: 'First-time $6,500 payment to licensed general contractor for kitchen remodeling materials.',
+    description: 'Sarah makes a real first payment of $6,500 to a contractor for a new kitchen.',
     transferAmount: 6500,
     recipient: 'Pacific NW Builders LLC',
     rail: 'Wire Transfer',
     baselineAvg: 450,
     signals: ['firstTimeRecipient', 'amountAboveNormal'],
-    expectedOutcome: 'Amber -> Both sides verify with 3-word challenge -> Seamlessly Approved (<60s)',
+    expectedOutcome: 'Both sides check and Sarah approves. This shows the cost of the idea: real payments are slowed down too.',
     avatar: '🔨'
   },
   {
@@ -54,13 +54,13 @@ export const PERSONAS = [
     role: 'Anchor Persona: Account Takeover',
     memberSince: '2012 (14 yrs)',
     scenarioType: 'Account Takeover / ATO (Compromised)',
-    description: 'Attacker reset password at 2:40 AM, altered phone number, and attempted to drain $9,200.',
+    description: 'Someone resets David\'s password at 2:40 AM, changes the phone number and tries to send $9,200.',
     transferAmount: 9200,
     recipient: 'CryptoBridge Global',
     rail: 'External ACH / Wire',
     baselineAvg: 320,
     signals: ['passwordReset', 'contactDetailsChanged', 'newlyEnrolledRecipient', 'amountAboveNormal', 'unusualHour'],
-    expectedOutcome: 'Red Tier -> Immediate Protective Freeze -> Routed to Bank Assisted Review',
+    expectedOutcome: 'The transfer is held and David is asked on the phone that was already on file. In this story, David freezes the account.',
     avatar: '⚠️'
   }
 ]

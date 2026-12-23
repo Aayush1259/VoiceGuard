@@ -18,7 +18,7 @@ export function App() {
   return (
     <div className="min-h-screen bg-slate-100 text-slate-800 flex flex-col font-sans antialiased">
       <p className="bg-amber-100 text-amber-950 text-center text-xs font-medium px-4 py-2">
-        Student prototype from HuskyHacks 2026. Not a Sound Credit Union product. All people and payments are made up.
+        Student prototype from HuskyHacks 2026. Not a Sound Credit Union product. All people and payments are made up. The checks are acted out and the microphone is never used.
       </p>
       <Header />
 
@@ -36,9 +36,9 @@ export function App() {
               <div className="w-full flex flex-col items-center">
                 <div className="text-center mb-2.5">
                   <span className="text-xs font-mono font-bold uppercase tracking-wider text-teal-800 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
-                    Step 1: Sender Device (Sound CU App)
+                    Step 1: The sender
                   </span>
-                  <p className="text-[11px] text-slate-600 mt-1">Verifies NOW &bull; Can cancel anytime &bull; Funds safe in vault</p>
+                  <p className="text-[11px] text-slate-600 mt-1">Checks now. Can cancel before release</p>
                 </div>
                 <SenderPhone />
               </div>
@@ -47,9 +47,9 @@ export function App() {
               <div className="w-full flex flex-col items-center">
                 <div className="text-center mb-2.5">
                   <span className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-800 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
-                    Step 2: Recipient Device (Payee Side)
+                    Step 2: The recipient
                   </span>
-                  <p className="text-[11px] text-slate-600 mt-1">Receives push &bull; Can verify LATER (4-hour hold window)</p>
+                  <p className="text-[11px] text-slate-600 mt-1">Can check later, within 4 hours</p>
                 </div>
                 <RecipientPhone />
               </div>
@@ -62,8 +62,8 @@ export function App() {
                   🧠
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-slate-900">Coercion Defense</div>
-                  <div className="text-[11px] text-slate-600">Breaks phone scam compliance trances</div>
+                  <div className="text-xs font-bold text-slate-900">Interrupt the call</div>
+                  <div className="text-[11px] text-slate-600">Three words to make someone stop and think</div>
                 </div>
               </div>
 
@@ -72,8 +72,8 @@ export function App() {
                   ⚖️
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-slate-900">Vault Escrow Hold</div>
-                  <div className="text-[11px] text-slate-600">Protects funds before irreversible wire settlement</div>
+                  <div className="text-xs font-bold text-slate-900">Pause the payment</div>
+                  <div className="text-[11px] text-slate-600">Before it leaves the account</div>
                 </div>
               </div>
 
@@ -82,8 +82,8 @@ export function App() {
                   🎙️
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-slate-900">DeepMark Attestation</div>
-                  <div className="text-[11px] text-slate-600">Ultrasonic loopback defeats AI voice deepfakes</div>
+                  <div className="text-xs font-bold text-slate-900">Sound check</div>
+                  <div className="text-[11px] text-slate-600">A future idea. Not built</div>
                 </div>
               </div>
             </div>

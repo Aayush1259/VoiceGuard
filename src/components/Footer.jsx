@@ -5,12 +5,12 @@ export function Footer() {
   const { setActiveTab } = useVoiceGuardStore()
 
   const navLinks = [
-    { id: 'demo', label: 'Live Demo' },
-    { id: 'checks', label: 'The 4 Checks' },
-    { id: 'isozk', label: 'ISO 20022 & ZK' },
-    { id: 'business', label: 'Business Models' },
-    { id: 'usecases', label: 'Personas' },
-    { id: 'privacy', label: 'Privacy & Legal' },
+    { id: 'demo', label: 'Demo' },
+    { id: 'checks', label: 'The 4 checks' },
+    { id: 'isozk', label: 'Bank messages' },
+    { id: 'business', label: 'Where it fits' },
+    { id: 'usecases', label: 'The stories' },
+    { id: 'privacy', label: 'Privacy and law' },
   ]
 
   return (
@@ -21,18 +21,18 @@ export function Footer() {
           {/* Brand & Purpose */}
           <div className="flex items-center gap-3 text-center md:text-left">
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-emerald-700 flex items-center justify-center text-white font-black text-sm shadow-sm shrink-0">
-              S
+              V
             </div>
             <div>
               <div className="flex items-center gap-2 justify-center md:justify-start">
-                <span className="font-extrabold text-white text-sm tracking-tight">Sound Credit Union</span>
+                <span className="font-extrabold text-white text-sm tracking-tight">VoiceGuard</span>
                 <span className="text-slate-600">•</span>
                 <span className="text-xs font-mono font-bold text-teal-400 bg-teal-950/70 px-2 py-0.5 rounded-full border border-teal-800">
-                  VoiceGuard™
+                  Student demo
                 </span>
               </div>
               <p className="text-xs text-slate-400 mt-0.5">
-                Verify both sides before money moves &bull; Real-time vault hold & impersonation defense
+                An idea for checking both sides before money moves
               </p>
             </div>
           </div>
