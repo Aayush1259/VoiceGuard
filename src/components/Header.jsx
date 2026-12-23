@@ -15,7 +15,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 backdrop-blur-md bg-white/95 border-b border-slate-200/80 shadow-xs">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-6">
         <div className="h-16 flex items-center justify-between gap-4">
           {/* Clean Left Brand */}
           <div className="flex items-center gap-3 shrink-0">
@@ -23,7 +23,7 @@ export function Header() {
               S
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-sm font-extrabold text-slate-900 tracking-tight">Sound Credit Union</span>
+              <span className="hidden sm:inline text-sm font-extrabold text-slate-900 tracking-tight">Sound Credit Union</span>
               <span className="text-xs font-mono font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full border border-teal-200/70">
                 VoiceGuard
               </span>
@@ -31,7 +31,7 @@ export function Header() {
           </div>
 
           {/* Spacious Center Navigation */}
-          <nav className="hidden md:flex items-center gap-1.5">
+          <nav className="hidden xl:flex items-center gap-1.5">
             {tabs.map((tab) => {
               const isActive = activeTab === tab.id
               return (
@@ -68,14 +68,14 @@ export function Header() {
         </div>
 
         {/* Mobile Navigation Pills */}
-        <div className="flex md:hidden items-center gap-1.5 overflow-x-auto pb-2.5 -mt-1 scrollbar-none">
+        <div className="flex xl:hidden items-center gap-1.5 overflow-x-auto pb-2.5 -mt-1 scrollbar-none">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id
             return (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                   isActive
                     ? 'bg-teal-700 text-white font-bold'
                     : 'text-slate-600 hover:bg-slate-100 bg-slate-50'
