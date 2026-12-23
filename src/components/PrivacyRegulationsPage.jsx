@@ -79,7 +79,7 @@ export function PrivacyRegulationsPage() {
       title: 'WA Biometric Privacy Act (RCW 19.375)',
       badge: 'Washington State Privacy',
       summary: 'Restricts the capture and permanent storage of biometric identifiers without consent.',
-      voiceGuardRole: '100% Compliant: Zero audio retention. Audio is purged from RAM in <500ms. No biometric voiceprints are enrolled.',
+      voiceGuardRole: 'Design goal: no audio is kept. Audio is purged from RAM in <500ms. No biometric voiceprints are enrolled.',
     },
     {
       title: 'Federal Wiretap Act & State 2-Party Consent',
@@ -121,7 +121,7 @@ export function PrivacyRegulationsPage() {
           Privacy, Cryptography & Legal Framework
         </h2>
         <p className="text-sm text-slate-600 max-w-3xl leading-relaxed">
-          Sound Credit Union adheres to uncompromising federal banking laws, Washington state privacy statutes (RCW 19.375), and zero-audio retention security.
+          The laws this prototype was designed around. These are design goals. No lawyer or regulator has reviewed them.
         </p>
 
         {/* Clean Sub-Tab Switcher - Solves Crowding! */}

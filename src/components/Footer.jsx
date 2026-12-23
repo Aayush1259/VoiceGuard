@@ -57,16 +57,16 @@ export function Footer() {
         {/* Bottom Metadata & Compliance Strip */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <span>&copy; 2026 Sound Credit Union</span>
+            <span>HuskyHacks 2026 student prototype</span>
             <span>&bull;</span>
-            <span>Federally Insured by NCUA</span>
+            <span>Not a Sound Credit Union product</span>
             <span>&bull;</span>
-            <span>Zero Audio Retention (WA RCW 19.375 Compliant)</span>
+            <span>Made-up people and payments</span>
           </div>
 
           <div className="flex items-center gap-2 font-mono text-[11px] text-emerald-400 bg-slate-950/60 px-3 py-1 rounded-full border border-slate-800">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>Pre-Auth Sentry Active &bull; Latency &lt;15ms</span>
+            <span>Demo mode</span>
           </div>
         </div>
       </div>

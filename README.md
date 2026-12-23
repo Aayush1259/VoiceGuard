@@ -1,11 +1,11 @@
-# VoiceGuard™ Enterprise Protocol
+# VoiceGuard
+
+> **Student prototype from HuskyHacks 2026.** It is not a Sound Credit Union product and is not endorsed by them. All people, accounts and payments are made up. The legal notes are design goals, not a compliance review.
 
 <div align="center">
 
-![VoiceGuard Badge](https://img.shields.io/badge/Sound%20Credit%20Union-Enterprise%20Protocol-0d9488?style=for-the-badge)
-![Security Badge](https://img.shields.io/badge/Zero--Audio%20Retention-WA%20RCW%2019.375-10b981?style=for-the-badge)
-![Compliance Badge](https://img.shields.io/badge/UCC%204A%20%7C%20Reg%20E-Compliant-6366f1?style=for-the-badge)
-![NCUA Badge](https://img.shields.io/badge/NCUA-Federally%20Insured-0284c7?style=for-the-badge)
+![Student prototype](https://img.shields.io/badge/HuskyHacks%202026-Student%20prototype-0d9488?style=for-the-badge)
+![Security Badge](https://img.shields.io/badge/Design%20goal-No%20audio%20kept-10b981?style=for-the-badge)
 
 **Verify both sides before money moves.**  
 *Real-time pre-settlement vault hold, acoustic intent interruption, and dual-party presence defense.*
@@ -26,7 +26,7 @@ Existing banking security authenticates the **login** (Face ID, SMS OTPs, passwo
 - **SMS OTPs fail:** 92% of scam victims read SMS 6-digit codes directly to the fraudster.
 - **Regulation E vacuum:** Because the member technically authorized the wire, federal law does NOT require banks to refund the loss.
 
-**VoiceGuard** is Sound Credit Union's internal defense protocol. It pauses high-risk transactions inside the credit union vault before settlement, issues an unpredictable 3-word vocal challenge that shatters the scammer's trance, and mathematically proves physical acoustic reality.
+**VoiceGuard** is a prototype of a defense a credit union could use. It would pause high-risk transactions inside the credit union vault before settlement, issue an unpredictable 3-word vocal challenge that shatters the scammer's trance, and mathematically proves physical acoustic reality.
 
 ---
 
@@ -82,8 +82,8 @@ For members who cannot speak (illness, laryngitis, vocal disabilities, or noisy 
 ## 🏛️ Privacy & Compliance Architecture
 
 - **Zero Audio Storage:** Audio exists solely in volatile device RAM for `<500ms` and is immediately purged using secure memory zeroization.
-- **No Stored Biometric Templates:** VoiceGuard does NOT create, enroll, or store voiceprints, ensuring 100% compliance with the **Washington Biometric Privacy Act (RCW 19.375)** and **Illinois BIPA**.
-- **No Call Recording:** VoiceGuard never taps, records, or intercepts cellular phone calls (compliant with federal wiretap laws and WA RCW 9.73.030).
+- **No Stored Biometric Templates:** VoiceGuard does NOT create, enroll, or store voiceprints, designed with these laws in mind: the **Washington Biometric Privacy Act (RCW 19.375)** and **Illinois BIPA**.
+- **No Call Recording:** VoiceGuard never taps, records, or intercepts cellular phone calls (designed around federal wiretap law and WA RCW 9.73.030).
 - **Audit Receipt:** Generates an immutable 350-byte HMAC-SHA256 audit receipt for NCUA examiner review.
 
 ---
@@ -139,5 +139,4 @@ npm run build
 
 ## 📄 License & Trademark
 
-Copyright © 2026 Sound Credit Union. All rights reserved.  
-*Federally Insured by NCUA. Equal Housing Opportunity.*
+See [LICENSE](LICENSE). "Sound Credit Union" belongs to its owner and is used only to describe the hackathon challenge.

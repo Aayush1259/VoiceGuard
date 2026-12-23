@@ -17,6 +17,9 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-800 flex flex-col font-sans antialiased">
+      <p className="bg-amber-100 text-amber-950 text-center text-xs font-medium px-4 py-2">
+        Student prototype from HuskyHacks 2026. Not a Sound Credit Union product. All people and payments are made up.
+      </p>
       <Header />
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
