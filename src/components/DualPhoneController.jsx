@@ -75,7 +75,7 @@ export function DualPhoneController() {
               Interactive Fraud Defense Simulator
             </h2>
           </div>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-600 mt-0.5">
             Select an official member persona to watch the dual-phone intervention in real time.
           </p>
         </div>
@@ -88,7 +88,7 @@ export function DualPhoneController() {
             disabled={isAutoPlaying}
             className={`px-4 py-2 rounded-full text-xs font-bold transition-all flex items-center gap-2 shadow-md cursor-pointer ${
               isAutoPlaying
-                ? 'bg-slate-200 text-slate-400 cursor-not-allowed shadow-none'
+                ? 'bg-slate-200 text-slate-600 cursor-not-allowed shadow-none'
                 : 'bg-gradient-to-r from-teal-600 via-teal-700 to-emerald-700 hover:from-teal-700 hover:to-emerald-800 text-white shadow-teal-900/20 hover:scale-[1.02]'
             }`}
           >
@@ -204,12 +204,12 @@ export function DualPhoneController() {
               </div>
 
               <div className="font-bold text-xs text-slate-900 truncate">{p.name}</div>
-              <div className="text-[11px] text-slate-500 font-medium truncate mt-0.5">
+              <div className="text-[11px] text-slate-600 font-medium truncate mt-0.5">
                 {p.scenarioType.split('(')[0]}
               </div>
 
               <div className="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between text-[10px] font-mono">
-                <span className="text-slate-400">Transfer</span>
+                <span className="text-slate-600">Transfer</span>
                 <span className="font-bold text-teal-700">
                   ${p.transferAmount.toLocaleString()}
                 </span>

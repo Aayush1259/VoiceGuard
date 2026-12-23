@@ -111,7 +111,7 @@ export function Iso20022ZkSnarkPage() {
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
             Core Protocol & Cryptography Architecture
           </span>
-          <span className="text-xs font-mono text-slate-500 bg-white px-3 py-1 rounded-full border border-slate-200 shadow-xs">
+          <span className="text-xs font-mono text-slate-600 bg-white px-3 py-1 rounded-full border border-slate-200 shadow-xs">
             ISO 20022 &bull; ZK-SNARKs (Groth16)
           </span>
         </div>
@@ -160,7 +160,7 @@ export function Iso20022ZkSnarkPage() {
                 <h3 className="font-extrabold text-base text-slate-900">
                   Interactive ISO 20022 Financial Message Lifecycle
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   Click through the steps below to see how VoiceGuard halts wire messages at the core banking interface.
                 </p>
               </div>
@@ -185,7 +185,7 @@ export function Iso20022ZkSnarkPage() {
                   >
                     <div>
                       <div className="flex items-center justify-between text-[10px] font-mono font-bold mb-1">
-                        <span className={isSelected ? 'text-indigo-800' : 'text-slate-400'}>
+                        <span className={isSelected ? 'text-indigo-800' : 'text-slate-600'}>
                           Step 0{s.num}
                         </span>
                         <span className="px-1.5 py-0.2 bg-white rounded border border-slate-200 text-slate-600">
@@ -194,7 +194,7 @@ export function Iso20022ZkSnarkPage() {
                       </div>
                       <div className="font-bold text-xs text-slate-900 leading-snug">{s.title}</div>
                     </div>
-                    <p className="text-[10px] text-slate-500 mt-2 line-clamp-2 leading-relaxed">
+                    <p className="text-[10px] text-slate-600 mt-2 line-clamp-2 leading-relaxed">
                       {s.desc}
                     </p>
                   </button>

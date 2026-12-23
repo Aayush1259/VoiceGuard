@@ -144,7 +144,7 @@ export function BusinessModelsAndMoatPage() {
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
             Market Fit & Ecosystem Expansion
           </span>
-          <span className="text-xs font-mono text-slate-500 bg-white px-3 py-1 rounded-full border border-slate-200 shadow-xs">
+          <span className="text-xs font-mono text-slate-600 bg-white px-3 py-1 rounded-full border border-slate-200 shadow-xs">
             C2C &bull; B2C &bull; C2B &bull; B2B
           </span>
         </div>
@@ -182,13 +182,13 @@ export function BusinessModelsAndMoatPage() {
                   </span>
                 </div>
                 <div className="font-extrabold text-xs text-slate-900">{model.title}</div>
-                <div className="text-[10px] text-slate-500 font-medium line-clamp-1 mt-0.5">
+                <div className="text-[10px] text-slate-600 font-medium line-clamp-1 mt-0.5">
                   {model.badge}
                 </div>
               </div>
 
               <div className="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] font-mono">
-                <span className="text-slate-400">Target Rail</span>
+                <span className="text-slate-600">Target Rail</span>
                 <span className="font-bold text-teal-700">{model.stats.adoptionRail.split(' ')[0]}</span>
               </div>
             </button>
@@ -208,7 +208,7 @@ export function BusinessModelsAndMoatPage() {
                 <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-900 border border-teal-200">
                   {activeModel} ARCHITECTURE
                 </span>
-                <span className="text-xs font-mono text-slate-400">{current.badge}</span>
+                <span className="text-xs font-mono text-slate-600">{current.badge}</span>
               </div>
               <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight mt-0.5">
                 {current.title}
@@ -217,7 +217,7 @@ export function BusinessModelsAndMoatPage() {
           </div>
 
           <div className="flex items-center gap-2 text-xs font-mono">
-            <span className="text-slate-400">Potential Saved:</span>
+            <span className="text-slate-600">Potential Saved:</span>
             <span className="font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
               {current.stats.lossPrevented}
             </span>
@@ -253,11 +253,11 @@ export function BusinessModelsAndMoatPage() {
               </span>
               <div className="space-y-1.5 mt-2">
                 <div className="flex justify-between text-[11px]">
-                  <span className="text-slate-500">Initiator:</span>
+                  <span className="text-slate-600">Initiator:</span>
                   <span className="font-bold text-slate-800">{current.parties.initiator}</span>
                 </div>
                 <div className="flex justify-between text-[11px]">
-                  <span className="text-slate-500">Responder:</span>
+                  <span className="text-slate-600">Responder:</span>
                   <span className="font-bold text-slate-800">{current.parties.responder}</span>
                 </div>
               </div>
@@ -279,7 +279,7 @@ export function BusinessModelsAndMoatPage() {
           <h3 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight mt-1">
             Why VoiceGuard? What the Market Is Missing
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-600 mt-0.5">
             How VoiceGuard disrupts legacy fraud software that only looks at one side of the payment.
           </p>
         </div>

@@ -14,7 +14,7 @@ export function TransactionChecksPipeline() {
       status: checks.check1_risk,
       active: checks.check1_risk === 'FLAGGED',
       badge: checks.check1_risk === 'FLAGGED' ? 'Vault Hold Engaged' : 'Baseline Scored',
-      color: checks.check1_risk === 'FLAGGED' ? 'border-amber-400 bg-amber-500/10 text-amber-900' : 'border-slate-200 text-slate-500',
+      color: checks.check1_risk === 'FLAGGED' ? 'border-amber-400 bg-amber-500/10 text-amber-900' : 'border-slate-200 text-slate-600',
       icon: checks.check1_risk === 'FLAGGED' ? '🔒' : '⚡',
     },
     {
@@ -24,7 +24,7 @@ export function TransactionChecksPipeline() {
       status: checks.check2_senderVoice,
       active: checks.check2_senderVoice === 'PASSED',
       badge: checks.check2_senderVoice === 'PASSED' ? 'Words Verified ✓' : 'Awaiting Audio',
-      color: checks.check2_senderVoice === 'PASSED' ? 'border-teal-500 bg-teal-500/10 text-teal-900' : 'border-slate-200 text-slate-500',
+      color: checks.check2_senderVoice === 'PASSED' ? 'border-teal-500 bg-teal-500/10 text-teal-900' : 'border-slate-200 text-slate-600',
       icon: checks.check2_senderVoice === 'PASSED' ? '✓' : '🎙️',
     },
     {
@@ -34,7 +34,7 @@ export function TransactionChecksPipeline() {
       status: checks.check3_watermark,
       active: checks.check3_watermark === 'PASSED',
       badge: checks.check3_watermark === 'PASSED' ? 'Ultrasonic Pass ✓' : 'Awaiting Ingestion',
-      color: checks.check3_watermark === 'PASSED' ? 'border-indigo-500 bg-indigo-500/10 text-indigo-900' : 'border-slate-200 text-slate-500',
+      color: checks.check3_watermark === 'PASSED' ? 'border-indigo-500 bg-indigo-500/10 text-indigo-900' : 'border-slate-200 text-slate-600',
       icon: checks.check3_watermark === 'PASSED' ? '✓' : '🛡️',
     },
     {
@@ -54,7 +54,7 @@ export function TransactionChecksPipeline() {
           ? 'border-emerald-500 bg-emerald-500/10 text-emerald-900'
           : checks.check4_recipient === 'WAITING_ASYNC'
           ? 'border-amber-400 bg-amber-500/10 text-amber-900'
-          : 'border-slate-200 text-slate-500',
+          : 'border-slate-200 text-slate-600',
       icon: checks.check4_recipient === 'PASSED' ? '✓' : checks.check4_recipient === 'WAITING_ASYNC' ? '⏳' : '👤',
     },
     {
@@ -74,7 +74,7 @@ export function TransactionChecksPipeline() {
           ? 'border-rose-500 bg-rose-500/15 text-rose-900'
           : checks.check5_disclosure === 'RELEASED'
           ? 'border-emerald-500 bg-emerald-500/15 text-emerald-900'
-          : 'border-slate-200 text-slate-500',
+          : 'border-slate-200 text-slate-600',
       icon: checks.check5_disclosure === 'SCAM_STOPPED' ? '🛑' : checks.check5_disclosure === 'RELEASED' ? '✓' : '⚖️',
     },
   ]
@@ -91,7 +91,7 @@ export function TransactionChecksPipeline() {
         </div>
 
         <div className="flex items-center gap-2 text-xs font-mono">
-          <span className="text-slate-400">Target Transfer:</span>
+          <span className="text-slate-600">Target Transfer:</span>
           <span className="font-bold text-slate-900 bg-white px-2.5 py-0.5 rounded-full border border-slate-200 shadow-xs">
             ${persona.transferAmount.toLocaleString()} Wire
           </span>
@@ -116,7 +116,7 @@ export function TransactionChecksPipeline() {
               </div>
 
               <div className="font-bold text-xs text-slate-900 leading-snug">{st.name}</div>
-              <div className="text-[10px] text-slate-500 font-medium truncate mt-0.5">{st.tag}</div>
+              <div className="text-[10px] text-slate-600 font-medium truncate mt-0.5">{st.tag}</div>
             </div>
 
             <div className="mt-2.5 pt-2 border-t border-slate-200/60 flex items-center justify-between text-[10px] font-mono font-semibold">

@@ -200,7 +200,7 @@ export function PrivacyRegulationsPage() {
             <h3 className="font-extrabold text-lg text-slate-900">
               Why Voice? Complete Comparison Across Authentication Methods
             </h3>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1">
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">
               Why traditional SMS OTPs and device biometrics fail against phone impersonation scams.
             </p>
           </div>
@@ -208,7 +208,7 @@ export function PrivacyRegulationsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 text-slate-500 font-mono text-xs bg-slate-50">
+                <tr className="border-b border-slate-200 text-slate-600 font-mono text-xs bg-slate-50">
                   <th className="py-3 px-3 rounded-l-xl">Method</th>
                   <th className="py-3 px-3">Pros</th>
                   <th className="py-3 px-3">Vulnerabilities</th>
@@ -363,7 +363,7 @@ export function PrivacyRegulationsPage() {
                         <span className="text-teal-700 font-bold">Q{idx + 1}:</span>
                         <span>{faq.q}</span>
                       </span>
-                      <span className="text-slate-400 text-base">{isOpen ? '−' : '+'}</span>
+                      <span className="text-slate-600 text-base">{isOpen ? '−' : '+'}</span>
                     </button>
                     {isOpen && (
                       <div className="p-3.5 bg-white text-slate-600 text-xs leading-relaxed border-t border-slate-200">

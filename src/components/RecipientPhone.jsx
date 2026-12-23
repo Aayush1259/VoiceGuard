@@ -67,7 +67,7 @@ export function RecipientPhone() {
             </div>
             <div>
               <span className="font-bold text-xs text-slate-900 block leading-tight">Payee Device</span>
-              <span className="text-[9px] text-slate-400">Recipient App</span>
+              <span className="text-[9px] text-slate-600">Recipient App</span>
             </div>
           </div>
           <span className="text-[10px] font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-600">
@@ -85,18 +85,18 @@ export function RecipientPhone() {
               </div>
               <div className="space-y-1">
                 <h4 className="text-sm font-bold text-slate-800">Recipient App Standby</h4>
-                <p className="text-xs text-slate-500 max-w-[200px] mx-auto">
+                <p className="text-xs text-slate-600 max-w-[200px] mx-auto">
                   Standing by. Waiting for sender to initiate transfer.
                 </p>
               </div>
               <div className="p-3 bg-white rounded-xl border border-slate-200 text-left text-xs space-y-1">
-                <div className="flex justify-between text-slate-400 text-[10px]">
+                <div className="flex justify-between text-slate-600 text-[10px]">
                   <span>Account:</span>
                   <span className="text-slate-700 font-mono">Checking (..9012)</span>
                 </div>
-                <div className="flex justify-between text-slate-400 text-[10px]">
+                <div className="flex justify-between text-slate-600 text-[10px]">
                   <span>VoiceGuard SDK:</span>
-                  <span className="text-emerald-600 font-semibold font-mono">Active & Listening</span>
+                  <span className="text-emerald-700 font-semibold font-mono">Active & Listening</span>
                 </div>
               </div>
             </div>
@@ -109,11 +109,11 @@ export function RecipientPhone() {
                 ⏳
               </div>
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-slate-200 px-2 py-0.5 rounded-full">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 bg-slate-200 px-2 py-0.5 rounded-full">
                   Step 1 in Progress
                 </span>
                 <h4 className="text-sm font-bold text-slate-900 mt-1">Sender is Verifying Identity</h4>
-                <p className="text-[11px] text-slate-500 mt-0.5">
+                <p className="text-[11px] text-slate-600 mt-0.5">
                   {persona.name} is speaking her 3-word challenge right now on her device.
                 </p>
               </div>
@@ -138,14 +138,14 @@ export function RecipientPhone() {
 
               <div className="bg-white p-3 rounded-xl border border-slate-200 text-left text-xs space-y-1">
                 <div className="flex justify-between text-[11px]">
-                  <span className="text-slate-500">Sender Status:</span>
+                  <span className="text-slate-600">Sender Status:</span>
                   <span className="text-emerald-700 font-bold">Verified ✓</span>
                 </div>
                 <div className="flex justify-between text-[11px]">
-                  <span className="text-slate-500">Hold Duration:</span>
+                  <span className="text-slate-600">Hold Duration:</span>
                   <span className="font-mono font-bold text-indigo-700">Valid for 4 hours</span>
                 </div>
-                <p className="text-[10px] text-slate-400 pt-1 border-t border-slate-100">
+                <p className="text-[10px] text-slate-600 pt-1 border-t border-slate-100">
                   Recipient can finish verification whenever free.
                 </p>
               </div>
@@ -182,13 +182,13 @@ export function RecipientPhone() {
               </div>
 
               <div className="bg-white p-3 rounded-xl border border-slate-200 text-xs space-y-1.5">
-                <span className="text-[10px] text-slate-400 uppercase font-bold block">Incoming Transfer Status</span>
+                <span className="text-[10px] text-slate-600 uppercase font-bold block">Incoming Transfer Status</span>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">From Sender:</span>
+                  <span className="text-slate-600">From Sender:</span>
                   <span className="font-bold text-slate-900">{persona.name}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Amount:</span>
+                  <span className="text-slate-600">Amount:</span>
                   <span className="font-mono font-bold text-slate-900">${persona.transferAmount.toLocaleString()}</span>
                 </div>
                 <div className="p-2 bg-slate-100 rounded-lg text-[10px] text-slate-600 leading-snug">
@@ -226,7 +226,7 @@ export function RecipientPhone() {
           {/* 6. OUTCOME APPROVED */}
           {scenarioStep === 'OUTCOME_APPROVED' && (
             <div className="space-y-3.5 my-auto text-center">
-              <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center text-3xl shadow-xs">
+              <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center text-3xl shadow-xs">
                 💰
               </div>
               <div>
@@ -248,7 +248,7 @@ export function RecipientPhone() {
                 🔒
               </div>
               <h4 className="text-xs font-bold text-slate-700">Security Gate Active</h4>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-slate-600">
                 Evaluating risk and security policy on primary member device.
               </p>
             </div>

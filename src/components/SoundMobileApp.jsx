@@ -63,7 +63,7 @@ export function SoundMobileApp() {
             </div>
             <div>
               <span className="font-bold text-xs text-slate-900 block leading-none">Sound CU</span>
-              <span className="text-[10px] text-slate-400">Mobile Banking</span>
+              <span className="text-[10px] text-slate-600">Mobile Banking</span>
             </div>
           </div>
           <div className="flex items-center gap-1.5 bg-slate-100 px-2 py-1 rounded-full text-xs text-slate-700 font-medium">
@@ -86,7 +86,7 @@ export function SoundMobileApp() {
 
               {/* From Account Card */}
               <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">From Account</span>
+                <span className="text-[10px] uppercase font-bold text-slate-600 block mb-1">From Account</span>
                 <div className="flex justify-between items-center">
                   <span className="text-xs font-semibold text-slate-800">Sound Checking (..4821)</span>
                   <span className="text-xs font-mono font-bold text-slate-900">$14,250.00</span>
@@ -95,7 +95,7 @@ export function SoundMobileApp() {
 
               {/* To Recipient */}
               <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs space-y-1">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Recipient</span>
+                <span className="text-[10px] uppercase font-bold text-slate-600 block">Recipient</span>
                 <div className="text-xs font-semibold text-slate-800">{persona.recipient}</div>
                 <span className="inline-block text-[10px] text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded font-medium">
                   First-time recipient
@@ -104,16 +104,16 @@ export function SoundMobileApp() {
 
               {/* Amount */}
               <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs text-center">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">Transfer Amount</span>
+                <span className="text-[10px] uppercase font-bold text-slate-600 block mb-1">Transfer Amount</span>
                 <div className="text-2xl font-black text-slate-900 font-mono">
                   ${persona.transferAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                 </div>
-                <span className="text-[10px] text-slate-400 block mt-1">{persona.rail}</span>
+                <span className="text-[10px] text-slate-600 block mt-1">{persona.rail}</span>
               </div>
 
               <button
                 onClick={initiateTransfer}
-                className="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs transition-colors shadow-sm cursor-pointer"
+                className="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs transition-colors shadow-sm cursor-pointer"
               >
                 Continue Transfer &rarr;
               </button>
@@ -143,21 +143,21 @@ export function SoundMobileApp() {
                   <span>🔒</span>
                   <span>VoiceGuard Verification Required</span>
                 </div>
-                <p className="text-[11px] text-slate-500 leading-normal">
+                <p className="text-[11px] text-slate-600 leading-normal">
                   To ensure you are not being impersonated or coached by a phone scammer, please complete a 20-second in-app audio challenge.
                 </p>
               </div>
 
               <button
                 onClick={startCall}
-                className="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs transition-colors shadow-sm cursor-pointer"
+                className="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs transition-colors shadow-sm cursor-pointer"
               >
                 Join VoiceGuard Verification Call &rarr;
               </button>
 
               <button
                 onClick={cancelTransfer}
-                className="w-full py-2.5 text-xs font-medium text-slate-500 hover:text-slate-800"
+                className="w-full py-2.5 text-xs font-medium text-slate-600 hover:text-slate-800"
               >
                 Cancel Transfer Now
               </button>
@@ -186,7 +186,7 @@ export function SoundMobileApp() {
 
               {/* 3-Word Spoken Challenge */}
               <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs space-y-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 block">
                   Please Repeat These 3 Random Words
                 </span>
                 <div className="flex justify-center gap-2 font-mono text-sm font-black text-slate-900">
@@ -238,13 +238,13 @@ export function SoundMobileApp() {
 
               {/* Counterparty Reality Check */}
               <div className="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Final Review</span>
+                <span className="text-[10px] uppercase font-bold text-slate-600 block">Final Review</span>
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-slate-500">Recipient:</span>
+                  <span className="text-slate-600">Recipient:</span>
                   <span className="font-bold text-slate-900">{persona.recipient}</span>
                 </div>
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-slate-500">Amount:</span>
+                  <span className="text-slate-600">Amount:</span>
                   <span className="font-mono font-bold text-slate-900">
                     ${persona.transferAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                   </span>
@@ -276,7 +276,7 @@ export function SoundMobileApp() {
           {/* SCREEN 5: Scam Blocked (Emotional Peak) */}
           {mobileScreen === 'OUTCOME_CANCELLED' && (
             <div className="space-y-4 my-auto text-center">
-              <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center text-3xl shadow-xs">
+              <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center text-3xl shadow-xs">
                 🛡️
               </div>
               <div className="space-y-1">
@@ -292,11 +292,11 @@ export function SoundMobileApp() {
               </div>
 
               <div className="bg-white p-3 rounded-xl border border-slate-200 text-left text-xs space-y-1">
-                <div className="flex justify-between text-slate-500 text-[11px]">
+                <div className="flex justify-between text-slate-600 text-[11px]">
                   <span>Action Taken:</span>
-                  <span className="font-semibold text-emerald-600">Transfer Cancelled</span>
+                  <span className="font-semibold text-emerald-700">Transfer Cancelled</span>
                 </div>
-                <div className="flex justify-between text-slate-500 text-[11px]">
+                <div className="flex justify-between text-slate-600 text-[11px]">
                   <span>Incident Logged:</span>
                   <span className="font-mono text-slate-700">Sound Fraud Registry</span>
                 </div>
@@ -358,7 +358,7 @@ export function SoundMobileApp() {
 
               <button
                 onClick={resetDemo}
-                className="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs cursor-pointer"
               >
                 Retry Verification
               </button>

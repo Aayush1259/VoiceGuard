@@ -81,7 +81,7 @@ export function SenderPhone() {
             </div>
             <div>
               <span className="font-bold text-xs text-slate-900 block leading-tight">Sound CU</span>
-              <span className="text-[9px] text-slate-400">Sender (Eleanor Vance)</span>
+              <span className="text-[9px] text-slate-600">Sender (Eleanor Vance)</span>
             </div>
           </div>
           <div className="flex items-center gap-1 bg-slate-100 px-2 py-0.5 rounded-full text-[11px] text-slate-700 font-medium">
@@ -103,7 +103,7 @@ export function SenderPhone() {
               </div>
 
               <div className="bg-white p-3 rounded-xl border border-slate-200 text-xs">
-                <span className="text-[10px] text-slate-400 uppercase font-bold block mb-0.5">From Account</span>
+                <span className="text-[10px] text-slate-600 uppercase font-bold block mb-0.5">From Account</span>
                 <div className="flex justify-between font-medium text-slate-800">
                   <span>Sound Checking (..4821)</span>
                   <span className="font-mono font-bold">$14,250.00</span>
@@ -111,13 +111,13 @@ export function SenderPhone() {
               </div>
 
               <div className="bg-white p-3 rounded-xl border border-slate-200 text-xs space-y-0.5">
-                <span className="text-[10px] text-slate-400 uppercase font-bold block">Recipient</span>
+                <span className="text-[10px] text-slate-600 uppercase font-bold block">Recipient</span>
                 <div className="font-semibold text-slate-900 truncate">{persona.recipient}</div>
                 <span className="text-[10px] text-amber-700 font-medium">First-time recipient</span>
               </div>
 
               <div className="bg-white p-3.5 rounded-xl border border-slate-200 text-center">
-                <span className="text-[10px] text-slate-400 uppercase font-bold block">Transfer Amount</span>
+                <span className="text-[10px] text-slate-600 uppercase font-bold block">Transfer Amount</span>
                 <div className="text-2xl font-black font-mono text-slate-900 mt-0.5">
                   ${persona.transferAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                 </div>
@@ -125,7 +125,7 @@ export function SenderPhone() {
 
               <button
                 onClick={triggerTransfer}
-                className="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs transition-colors shadow-sm cursor-pointer"
+                className="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs transition-colors shadow-sm cursor-pointer"
               >
                 Send Wire &rarr;
               </button>
@@ -145,7 +145,7 @@ export function SenderPhone() {
                       Sender Verification
                     </span>
                     <h4 className="text-sm font-bold text-slate-900 mt-0.5">Verify Your Side Right Now</h4>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
+                    <p className="text-[11px] text-slate-600 mt-0.5">
                       Confirming your active human presence with a fresh challenge.
                     </p>
                   </div>
@@ -164,7 +164,7 @@ export function SenderPhone() {
 
                   <div className="bg-white p-3 rounded-2xl border border-slate-200 space-y-1.5 shadow-xs">
                     <div className="flex items-center justify-between">
-                      <span className="text-[9px] uppercase font-bold text-slate-400 block">
+                      <span className="text-[9px] uppercase font-bold text-slate-600 block">
                         {isReverseChallenge ? 'Repeat In REVERSE Order:' : 'Repeat These 3 Words:'}
                       </span>
                       {isReverseChallenge && (
@@ -203,7 +203,7 @@ export function SenderPhone() {
                   <div className="space-y-2 pt-1">
                     <button
                       onClick={verifySenderNow}
-                      className="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-sm cursor-pointer flex items-center justify-center gap-1.5"
+                      className="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-sm cursor-pointer flex items-center justify-center gap-1.5"
                     >
                       <span>✓</span>
                       <span>Speak 3 Words & Complete Sender Check</span>
@@ -224,7 +224,7 @@ export function SenderPhone() {
                   </div>
                   <div>
                     <span className="text-xs font-bold text-slate-900 block">Accessible Visual Verification</span>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
+                    <p className="text-[11px] text-slate-600 mt-0.5">
                       Tap the 3 challenge words in order:
                     </p>
                   </div>
@@ -272,14 +272,14 @@ export function SenderPhone() {
 
               <div className="bg-white p-3 rounded-xl border border-slate-200 text-left text-xs space-y-1">
                 <div className="flex justify-between text-[11px]">
-                  <span className="text-slate-500">Sender Status:</span>
+                  <span className="text-slate-600">Sender Status:</span>
                   <span className="text-emerald-700 font-bold">Authenticated ✓</span>
                 </div>
                 <div className="flex justify-between text-[11px]">
-                  <span className="text-slate-500">Recipient Status:</span>
+                  <span className="text-slate-600">Recipient Status:</span>
                   <span className="text-amber-700 font-mono font-semibold">Pending Response (4-Hr Window)</span>
                 </div>
-                <p className="text-[10px] text-slate-500 pt-1 border-t border-slate-100">
+                <p className="text-[10px] text-slate-600 pt-1 border-t border-slate-100">
                   Recipient has been notified via In-App Push & SMS. They can finish whenever free.
                 </p>
               </div>
@@ -313,13 +313,13 @@ export function SenderPhone() {
               </div>
 
               <div className="bg-white p-3 rounded-xl border border-slate-200 text-xs space-y-1.5">
-                <span className="text-[10px] text-slate-400 uppercase font-bold block">Final Reality Check</span>
+                <span className="text-[10px] text-slate-600 uppercase font-bold block">Final Reality Check</span>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Payee:</span>
+                  <span className="text-slate-600">Payee:</span>
                   <span className="font-bold text-slate-900 truncate max-w-[140px]">{persona.recipient}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Amount:</span>
+                  <span className="text-slate-600">Amount:</span>
                   <span className="font-mono font-bold text-slate-900">${persona.transferAmount.toLocaleString()}</span>
                 </div>
 
@@ -346,7 +346,7 @@ export function SenderPhone() {
                 ) : (
                   <button
                     onClick={bothApproveTransfer}
-                    className="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-sm cursor-pointer"
+                    className="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-sm cursor-pointer"
                   >
                     Approve & Release Funds
                   </button>
@@ -358,7 +358,7 @@ export function SenderPhone() {
           {/* OUTCOME CANCELLED */}
           {scenarioStep === 'OUTCOME_CANCELLED' && (
             <div className="space-y-3.5 my-auto text-center">
-              <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center text-3xl shadow-xs">
+              <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center text-3xl shadow-xs">
                 🛡️
               </div>
               <div>
@@ -512,7 +512,7 @@ export function SenderPhone() {
 
           {scenarioStep === 'OUTCOME_LOCKED' && (
             <div className="space-y-3.5 my-auto text-center">
-              <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center text-3xl shadow-xs">
+              <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center text-3xl shadow-xs">
                 🛡️
               </div>
               <div>

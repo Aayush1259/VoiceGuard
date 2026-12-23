@@ -99,7 +99,7 @@ export function PreSettlementChecksPage() {
                     {chk.icon}
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block">
+                    <span className="text-[10px] font-mono font-bold uppercase text-slate-600 block">
                       Check {chk.num}
                     </span>
                     <h3 className="font-extrabold text-base text-slate-900">{chk.title}</h3>
@@ -114,7 +114,7 @@ export function PreSettlementChecksPage() {
               <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">
                 <div>
                   <div className="text-lg font-black text-slate-900 tracking-tight">{chk.stat}</div>
-                  <div className="text-xs text-slate-500 font-medium">{chk.statSub}</div>
+                  <div className="text-xs text-slate-600 font-medium">{chk.statSub}</div>
                 </div>
                 <span className={`text-[10px] font-bold font-mono px-2.5 py-1 rounded-full border ${chk.badgeColor}`}>
                   Active

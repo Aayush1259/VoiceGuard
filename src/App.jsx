@@ -38,7 +38,7 @@ export function App() {
                   <span className="text-xs font-mono font-bold uppercase tracking-wider text-teal-800 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
                     Step 1: Sender Device (Sound CU App)
                   </span>
-                  <p className="text-[11px] text-slate-500 mt-1">Verifies NOW &bull; Can cancel anytime &bull; Funds safe in vault</p>
+                  <p className="text-[11px] text-slate-600 mt-1">Verifies NOW &bull; Can cancel anytime &bull; Funds safe in vault</p>
                 </div>
                 <SenderPhone />
               </div>
@@ -49,7 +49,7 @@ export function App() {
                   <span className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-800 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
                     Step 2: Recipient Device (Payee Side)
                   </span>
-                  <p className="text-[11px] text-slate-500 mt-1">Receives push &bull; Can verify LATER (4-hour hold window)</p>
+                  <p className="text-[11px] text-slate-600 mt-1">Receives push &bull; Can verify LATER (4-hour hold window)</p>
                 </div>
                 <RecipientPhone />
               </div>
@@ -63,7 +63,7 @@ export function App() {
                 </div>
                 <div>
                   <div className="text-xs font-bold text-slate-900">Coercion Defense</div>
-                  <div className="text-[11px] text-slate-500">Breaks phone scam compliance trances</div>
+                  <div className="text-[11px] text-slate-600">Breaks phone scam compliance trances</div>
                 </div>
               </div>
 
@@ -73,7 +73,7 @@ export function App() {
                 </div>
                 <div>
                   <div className="text-xs font-bold text-slate-900">Vault Escrow Hold</div>
-                  <div className="text-[11px] text-slate-500">Protects funds before irreversible wire settlement</div>
+                  <div className="text-[11px] text-slate-600">Protects funds before irreversible wire settlement</div>
                 </div>
               </div>
 
@@ -83,7 +83,7 @@ export function App() {
                 </div>
                 <div>
                   <div className="text-xs font-bold text-slate-900">DeepMark Attestation</div>
-                  <div className="text-[11px] text-slate-500">Ultrasonic loopback defeats AI voice deepfakes</div>
+                  <div className="text-[11px] text-slate-600">Ultrasonic loopback defeats AI voice deepfakes</div>
                 </div>
               </div>
             </div>

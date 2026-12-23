@@ -40,7 +40,7 @@ export function UseCasesPage() {
                         {p.id}
                       </span>
                     </div>
-                    <span className="text-xs text-slate-500">{p.role} &bull; Member since {p.memberSince}</span>
+                    <span className="text-xs text-slate-600">{p.role} &bull; Member since {p.memberSince}</span>
                   </div>
                 </div>
 
@@ -71,7 +71,7 @@ export function UseCasesPage() {
             </div>
 
             {/* Bottom Meta */}
-            <div className="flex justify-between items-center text-xs font-mono text-slate-400 pt-3 border-t border-slate-100">
+            <div className="flex justify-between items-center text-xs font-mono text-slate-600 pt-3 border-t border-slate-100">
               <span>Rail: {p.rail}</span>
               <span>90-Day Baseline: ${p.baselineAvg}</span>
             </div>
@@ -88,7 +88,7 @@ export function UseCasesPage() {
           <h3 className="font-extrabold text-lg sm:text-xl text-slate-900 mt-2 tracking-tight">
             Authorized Push Payment (APP) vs. Account Takeover (ATO)
           </h3>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-slate-600 mt-1">
             Why traditional banking security is blind to authorized fraud.
           </p>
         </div>
@@ -96,7 +96,7 @@ export function UseCasesPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs sm:text-sm border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 text-slate-500 font-mono text-xs bg-slate-50/80">
+              <tr className="border-b border-slate-200 text-slate-600 font-mono text-xs bg-slate-50/80">
                 <th className="py-3 px-4 rounded-l-xl">Security Dimension</th>
                 <th className="py-3 px-4">Authorized Push Scam (M1001, M1002)</th>
                 <th className="py-3 px-4 rounded-r-xl">Account Takeover (M1004)</th>

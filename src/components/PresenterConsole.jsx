@@ -36,7 +36,7 @@ export function PresenterConsole() {
 
         {/* Live Step Progress */}
         <div className="pt-2 border-t border-slate-100 space-y-1.5">
-          <span className="text-[10px] uppercase font-bold text-slate-400 block font-mono">
+          <span className="text-[10px] uppercase font-bold text-slate-600 block font-mono">
             Live Protocol Lifecycle:
           </span>
           <div className="space-y-1">
@@ -55,8 +55,8 @@ export function PresenterConsole() {
                     isActive
                       ? 'bg-teal-50 text-teal-800 border border-teal-200 font-bold'
                       : isPast
-                      ? 'bg-slate-50 text-slate-500'
-                      : 'text-slate-400'
+                      ? 'bg-slate-50 text-slate-600'
+                      : 'text-slate-600'
                   }`}
                 >
                   <span>{st.label}</span>
@@ -73,7 +73,7 @@ export function PresenterConsole() {
       <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
         <div className="flex items-center justify-between">
           <h3 className="font-bold text-sm text-slate-900">Official Personas (M1001–M1004)</h3>
-          <span className="text-[11px] text-slate-400 font-mono">Click to test scenario</span>
+          <span className="text-[11px] text-slate-600 font-mono">Click to test scenario</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -96,7 +96,7 @@ export function PresenterConsole() {
                   </span>
                 </div>
                 <div className="font-bold text-xs text-slate-900">{p.name}</div>
-                <div className="text-[11px] text-slate-500 truncate mt-0.5">{p.scenarioType}</div>
+                <div className="text-[11px] text-slate-600 truncate mt-0.5">{p.scenarioType}</div>
                 <div className="text-[10px] font-mono font-bold text-teal-700 mt-1">
                   ${p.transferAmount.toLocaleString()} Wire
                 </div>
@@ -108,26 +108,26 @@ export function PresenterConsole() {
 
       {/* 3. Under the Hood Security Inspector */}
       <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3 font-mono text-xs">
-        <span className="text-[10px] uppercase font-bold text-slate-400 block">
+        <span className="text-[10px] uppercase font-bold text-slate-600 block">
           Under the Hood Security Guards (/src/security)
         </span>
         <div className="space-y-1.5 text-slate-600">
           <div className="flex justify-between py-1 border-b border-slate-100">
-            <span className="text-slate-500">Session ID:</span>
+            <span className="text-slate-600">Session ID:</span>
             <span className="text-slate-900 font-semibold">{sessionId}</span>
           </div>
           <div className="flex justify-between py-1 border-b border-slate-100">
-            <span className="text-slate-500">Challenge Nonce:</span>
+            <span className="text-slate-600">Challenge Nonce:</span>
             <span className="text-slate-900 font-semibold">{challengeNonce}</span>
           </div>
           <div className="flex justify-between py-1 border-b border-slate-100">
-            <span className="text-slate-500">DeepMark Watermark:</span>
+            <span className="text-slate-600">DeepMark Watermark:</span>
             <span className="text-emerald-700 font-semibold">
               {watermarkVerified ? 'Active & Cryptographically Bound' : 'Checking...'}
             </span>
           </div>
           <div className="flex justify-between py-1">
-            <span className="text-slate-500">TTL Countdown:</span>
+            <span className="text-slate-600">TTL Countdown:</span>
             <span className="text-teal-700 font-semibold">60s Hard Limit</span>
           </div>
         </div>
