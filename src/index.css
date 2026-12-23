@@ -119,12 +119,12 @@
 
 /* Floating Orb Ambient Glow */
 @keyframes ambient-float {
-  0%, 100% { transform: translateY(0px) scale(1); }
-  50% { transform: translateY(-8px) scale(1.03); }
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: none; opacity: 1; }
 }
 
 .animate-float {
-  animation: ambient-float 4s ease-in-out infinite;
+  animation: ambient-float 0.35s ease-out; /* once, so text holds still while you read */
 }
 
 /* Shimmer Light Reflection */
@@ -163,3 +163,10 @@
   pointer-events: none;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
