@@ -17,6 +17,7 @@ export function SenderPhone() {
     enableAccessibilityMode,
     tapVisualWord,
     selectedVisualWords,
+    visualWordError,
     answerJobQuestion,
     triggerTrustedDeviceAlert,
     lockCompromisedAccount,
@@ -26,6 +27,8 @@ export function SenderPhone() {
   } = useVoiceGuardStore()
 
   const persona = PERSONAS_BY_ID[currentPersonaId] || PERSONAS_BY_ID['M1001']
+
+  const words = isReverseChallenge ? [...CHALLENGE_WORDS.sender].reverse() : CHALLENGE_WORDS.sender
 
   return (
     <div className={`w-full max-w-[340px] phone-case ${scenarioStep === 'SENDER_VERIFYING' ? 'animate-ringing' : ''}`}>
@@ -48,19 +51,19 @@ export function SenderPhone() {
               <>
                 <span className="flex items-center gap-1 font-mono font-bold text-teal-300 truncate">
                   <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span>
-                  Sentry Escrow
+                  Payment on hold
                 </span>
-                <span className="text-[9px] font-mono text-slate-400">🎙️ 18.5kHz</span>
+                <span className="text-[9px] font-mono text-slate-400">Demo</span>
               </>
             ) : scenarioStep === 'OUTCOME_CANCELLED' ? (
               <>
-                <span className="font-bold text-rose-300">🛑 Scam Cancelled</span>
+                <span className="font-bold text-rose-300">🛑 Cancelled</span>
                 <span className="font-mono text-[9px] text-emerald-400">Safe</span>
               </>
             ) : scenarioStep === 'OUTCOME_APPROVED' ? (
               <>
-                <span className="font-bold text-emerald-300">✓ Funds Cleared</span>
-                <span className="text-[9px] text-emerald-400">Fedwire</span>
+                <span className="font-bold text-emerald-300">✓ Released</span>
+                <span className="text-[9px] text-emerald-400">Demo</span>
               </>
             ) : (
               <span className="w-2.5 h-2.5 rounded-full bg-slate-800 mx-auto"></span>
@@ -80,8 +83,8 @@ export function SenderPhone() {
               S
             </div>
             <div>
-              <span className="font-bold text-xs text-slate-900 block leading-tight">Sound CU</span>
-              <span className="text-[9px] text-slate-600">Sender (Eleanor Vance)</span>
+              <span className="font-bold text-xs text-slate-900 block leading-tight">Demo Credit Union</span>
+              <span className="text-[9px] text-slate-600">Sender ({persona.name})</span>
             </div>
           </div>
           <div className="flex items-center gap-1 bg-slate-100 px-2 py-0.5 rounded-full text-[11px] text-slate-700 font-medium">
@@ -105,7 +108,7 @@ export function SenderPhone() {
               <div className="bg-white p-3 rounded-xl border border-slate-200 text-xs">
                 <span className="text-[10px] text-slate-600 uppercase font-bold block mb-0.5">From Account</span>
                 <div className="flex justify-between font-medium text-slate-800">
-                  <span>Sound Checking (..4821)</span>
+                  <span>Checking (..4821)</span>
                   <span className="font-mono font-bold">$14,250.00</span>
                 </div>
               </div>
@@ -127,7 +130,7 @@ export function SenderPhone() {
                 onClick={triggerTransfer}
                 className="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs transition-colors shadow-sm cursor-pointer"
               >
-                Send Wire &rarr;
+                Send &rarr;
               </button>
             </div>
           )}
@@ -144,19 +147,19 @@ export function SenderPhone() {
                     <span className="text-xs uppercase tracking-wider font-bold text-teal-700 block">
                       Sender Verification
                     </span>
-                    <h4 className="text-sm font-bold text-slate-900 mt-0.5">Verify Your Side Right Now</h4>
+                    <h4 className="text-sm font-bold text-slate-900 mt-0.5">Check your side first</h4>
                     <p className="text-[11px] text-slate-600 mt-0.5">
-                      Confirming your active human presence with a fresh challenge.
+                      Saying unexpected words is meant to interrupt a scam call.
                     </p>
                   </div>
 
                   {/* Live Soundwave Canvas Visualizer */}
                   <div className="bg-slate-900/90 rounded-2xl p-2 border border-slate-800 shadow-inner">
                     <div className="flex items-center justify-between px-2 text-[9px] font-mono text-teal-400 pb-0.5">
-                      <span>AUDIO SPECTRUM</span>
+                      <span>DRAWING, NOT REAL SOUND</span>
                       <span className="flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                        18.5kHz FSK
+                        Mic off
                       </span>
                     </div>
                     <SoundwaveCanvas isActive={true} isAlert={isExternalSpeakerAttack} height={32} />
@@ -165,16 +168,16 @@ export function SenderPhone() {
                   <div className="bg-white p-3 rounded-2xl border border-slate-200 space-y-1.5 shadow-xs">
                     <div className="flex items-center justify-between">
                       <span className="text-[9px] uppercase font-bold text-slate-600 block">
-                        {isReverseChallenge ? 'Repeat In REVERSE Order:' : 'Repeat These 3 Words:'}
+                        {isReverseChallenge ? 'Say these words in this order:' : 'Say these 3 words:'}
                       </span>
                       {isReverseChallenge && (
                         <span className="text-[8px] font-mono font-bold bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded border border-amber-300">
-                          Cognitive Hook
+                          Reversed
                         </span>
                       )}
                     </div>
                     <div className="flex justify-center gap-1.5 font-mono text-xs font-black text-slate-900">
-                      {(isReverseChallenge ? [...CHALLENGE_WORDS.sender].reverse() : CHALLENGE_WORDS.sender).map((w) => (
+                      {words.map((w) => (
                         <span key={w} className="px-2 py-1 bg-slate-100 rounded-lg border border-slate-200">
                           {w}
                         </span>
@@ -185,17 +188,17 @@ export function SenderPhone() {
                     {isExternalSpeakerAttack ? (
                       <div className="p-2 rounded-xl bg-rose-50 border border-rose-300 text-[10px] text-rose-900 text-left font-medium">
                         <div className="flex items-center justify-between font-bold">
-                          <span>⚠️ ToF Alert: Remote Playback!</span>
+                          <span>⚠️ Example: played from another speaker</span>
                           <span className="font-mono text-rose-700">{timeOfFlightDistance} cm</span>
                         </div>
                         <p className="text-[9px] text-rose-700 mt-0.5">
-                          Distance &gt;15cm threshold. Flagged external speaker / AI voice injection.
+                          The idea would stop here. Turn "Played-back voice" off to go on. These distances are made up.
                         </p>
                       </div>
                     ) : (
                       <div className="flex items-center justify-between text-[9px] font-mono text-emerald-800 bg-emerald-50 px-2 py-1 rounded-lg border border-emerald-200">
-                        <span>✓ DeepMark Ultrasonic Loop</span>
-                        <span>ToF: {timeOfFlightDistance} cm (Handheld)</span>
+                        <span>Sound check (example)</span>
+                        <span>{timeOfFlightDistance} cm</span>
                       </div>
                     )}
                   </div>
@@ -203,17 +206,17 @@ export function SenderPhone() {
                   <div className="space-y-2 pt-1">
                     <button
                       onClick={verifySenderNow}
-                      className="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-sm cursor-pointer flex items-center justify-center gap-1.5"
+                      disabled={isExternalSpeakerAttack}
+                      className="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:bg-slate-200 disabled:text-slate-700 disabled:cursor-not-allowed text-white font-bold text-xs shadow-sm cursor-pointer flex items-center justify-center gap-1.5"
                     >
-                      <span>✓</span>
-                      <span>Speak 3 Words & Complete Sender Check</span>
+                      <span>{isExternalSpeakerAttack ? 'Stopped by the sound check' : 'Pretend to say the 3 words'}</span>
                     </button>
                     <button
                       onClick={enableAccessibilityMode}
                       className="w-full py-1 text-[11px] text-teal-700 hover:text-teal-900 font-medium underline flex items-center justify-center gap-1 cursor-pointer"
                     >
                       <span>♿</span>
-                      <span>Cannot speak or ill? Verify visually</span>
+                      <span>Cannot speak? Tap the words instead</span>
                     </button>
                   </div>
                 </>
@@ -223,9 +226,12 @@ export function SenderPhone() {
                     ♿
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-slate-900 block">Accessible Visual Verification</span>
+                    <span className="text-xs font-bold text-slate-900 block">Tap the words instead</span>
                     <p className="text-[11px] text-slate-600 mt-0.5">
-                      Tap the 3 challenge words in order:
+                      Tap in this order: <strong>{words.join(', ')}</strong>
+                    </p>
+                    <p role="status" className="text-[11px] text-rose-800 font-semibold min-h-4">
+                      {visualWordError ? 'That was not the next word. Start again.' : ''}
                     </p>
                   </div>
 
@@ -262,25 +268,25 @@ export function SenderPhone() {
               </div>
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                  Sender Check Complete
+                  Sender check done
                 </span>
-                <h4 className="text-sm font-bold text-slate-900 mt-1.5">Funds Held Safely in Vault</h4>
+                <h4 className="text-sm font-bold text-slate-900 mt-1.5">The payment is on hold</h4>
                 <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
-                  Your identity and voice are verified. <strong className="text-slate-900">${persona.transferAmount.toLocaleString()}</strong> is locked and cannot move until the recipient completes their verification.
+                  The word check is done (acted out). <strong className="text-slate-900">${persona.transferAmount.toLocaleString()}</strong> stays on hold until the recipient does their check.
                 </p>
               </div>
 
               <div className="bg-white p-3 rounded-xl border border-slate-200 text-left text-xs space-y-1">
                 <div className="flex justify-between text-[11px]">
                   <span className="text-slate-600">Sender Status:</span>
-                  <span className="text-emerald-700 font-bold">Authenticated ✓</span>
+                  <span className="text-emerald-700 font-bold">Done</span>
                 </div>
                 <div className="flex justify-between text-[11px]">
                   <span className="text-slate-600">Recipient Status:</span>
-                  <span className="text-amber-700 font-mono font-semibold">Pending Response (4-Hr Window)</span>
+                  <span className="text-amber-700 font-mono font-semibold">Waiting (up to 4 hours)</span>
                 </div>
                 <p className="text-[10px] text-slate-600 pt-1 border-t border-slate-100">
-                  Recipient has been notified via In-App Push & SMS. They can finish whenever free.
+                  In the idea, the recipient gets a message and answers when free.
                 </p>
               </div>
 
@@ -291,13 +297,13 @@ export function SenderPhone() {
                   className="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs cursor-pointer shadow-xs flex items-center justify-center gap-1.5"
                 >
                   <span>🛑</span>
-                  <span>I Suspect a Scam — Cancel Transfer Now</span>
+                  <span>I think this is a scam. Cancel</span>
                 </button>
                 <button
                   onClick={verifyRecipientLater}
                   className="w-full py-2 rounded-xl bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 text-indigo-800 font-semibold text-[11px] cursor-pointer"
                 >
-                  Simulate Recipient Free Now &rarr; Verify Recipient
+                  Continue as the recipient &rarr;
                 </button>
               </div>
             </div>
@@ -308,12 +314,12 @@ export function SenderPhone() {
             <div className="space-y-3 my-auto">
               <div className="bg-emerald-50 border border-emerald-200 p-2 rounded-xl text-center">
                 <span className="text-[11px] font-bold text-emerald-800 block">
-                  ✓ Both Sides Verified via In-App Challenge
+                  Both sides checked (acted out)
                 </span>
               </div>
 
               <div className="bg-white p-3 rounded-xl border border-slate-200 text-xs space-y-1.5">
-                <span className="text-[10px] text-slate-600 uppercase font-bold block">Final Reality Check</span>
+                <span className="text-[10px] text-slate-600 uppercase font-bold block">Who is being paid</span>
                 <div className="flex justify-between">
                   <span className="text-slate-600">Payee:</span>
                   <span className="font-bold text-slate-900 truncate max-w-[140px]">{persona.recipient}</span>
@@ -325,11 +331,11 @@ export function SenderPhone() {
 
                 {currentPersonaId === 'M1001' ? (
                   <div className="p-2 bg-rose-50 border border-rose-200 rounded-lg text-[10px] text-rose-800 leading-snug">
-                    <strong>⚠️ Fraud Warning:</strong> Sound Credit Union staff will <em>never</em> ask you to move funds to a "safe vault".
+                    <strong>⚠️ Stop and think:</strong> A real bank will not ask you to move your money to a "safe vault".
                   </div>
                 ) : (
                   <div className="p-2 bg-emerald-50 border border-emerald-200 rounded-lg text-[10px] text-emerald-800 leading-snug">
-                    <strong>✓ Verified Contractor:</strong> Pacific NW Builders LLC holds active WA License #PACIFNB812. No fraud complaints on file.
+                    <strong>Example check:</strong> the name matches the contractor Sarah hired. This contractor is made up.
                   </div>
                 )}
               </div>
@@ -341,14 +347,14 @@ export function SenderPhone() {
                     className="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-sm cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     <span>🛑</span>
-                    <span>Cancel Transfer (Stop Scam)</span>
+                    <span>Cancel the transfer</span>
                   </button>
                 ) : (
                   <button
                     onClick={bothApproveTransfer}
                     className="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-sm cursor-pointer"
                   >
-                    Approve & Release Funds
+                    Approve and send
                   </button>
                 )}
               </div>
@@ -363,11 +369,11 @@ export function SenderPhone() {
               </div>
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                  Scam Intercepted
+                  Transfer cancelled
                 </span>
-                <h4 className="text-base font-black text-slate-900 mt-1.5">Funds Kept Safe!</h4>
+                <h4 className="text-base font-black text-slate-900 mt-1.5">The money stayed put</h4>
                 <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                  <strong className="text-slate-900">${persona.transferAmount.toLocaleString()}</strong> was never released. Money is safe in Sound Checking.
+                  <strong className="text-slate-900">${persona.transferAmount.toLocaleString()}</strong> never left the account in this story.
                 </p>
               </div>
 
@@ -388,11 +394,11 @@ export function SenderPhone() {
               </div>
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-200">
-                  Verified & Cleared
+                  Released
                 </span>
-                <h4 className="text-base font-bold text-slate-900 mt-1.5">Transfer Authorized</h4>
+                <h4 className="text-base font-bold text-slate-900 mt-1.5">Transfer sent</h4>
                 <p className="text-xs text-slate-600 mt-1">
-                  Legitimate transfer of ${persona.transferAmount.toLocaleString()} released smoothly.
+                  ${persona.transferAmount.toLocaleString()} was sent in this story. No real money moved.
                 </p>
               </div>
 
@@ -410,9 +416,9 @@ export function SenderPhone() {
             <div className="space-y-3.5 my-auto">
               <div className="text-center">
                 <span className="text-[10px] uppercase font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200">
-                  Sound Sentry Question
+                  One question
                 </span>
-                <h3 className="text-sm font-bold text-slate-900 mt-1">Transfer Purpose Check</h3>
+                <h3 className="text-sm font-bold text-slate-900 mt-1">What is this money for?</h3>
               </div>
               <div className="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2 text-xs">
                 <span className="font-semibold text-slate-800 block">
@@ -443,11 +449,11 @@ export function SenderPhone() {
               </div>
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">
-                  Critical Fake Check Alert
+                  Possible fake check
                 </span>
-                <h4 className="text-sm font-black text-slate-900 mt-1">Do Not Send Money for Supplies!</h4>
+                <h4 className="text-sm font-black text-slate-900 mt-1">This looks like a fake check scam</h4>
                 <p className="text-[11px] text-rose-800 bg-rose-50 p-2.5 rounded-xl border border-rose-200 leading-relaxed text-left mt-1">
-                  <strong>How this scam works:</strong> The check you deposited is counterfeit and will bounce in 48 hours. If you send this $1,800, you will owe the bank the full balance!
+                  <strong>How this scam works:</strong> The check may look fine at first and be returned later. Money you already sent is gone, and you may have to pay the bank back.
                 </p>
               </div>
               <div className="space-y-2 pt-1">
@@ -455,7 +461,7 @@ export function SenderPhone() {
                   onClick={senderCancelScam}
                   className="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-sm cursor-pointer"
                 >
-                  Cancel Transfer & Report Scam
+                  Cancel the transfer
                 </button>
               </div>
             </div>
@@ -468,18 +474,18 @@ export function SenderPhone() {
               </div>
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">
-                  Red Tier Sentry Lockdown
+                  Payment on hold
                 </span>
-                <h4 className="text-sm font-black text-slate-900 mt-1">Takeover Pattern Detected</h4>
+                <h4 className="text-sm font-black text-slate-900 mt-1">This may not be David</h4>
                 <p className="text-[11px] text-slate-600 leading-relaxed max-w-xs mx-auto mt-1">
-                  Transfer blocked from this unrecognized device. An emergency verification call is ringing David's registered primary phone.
+                  The password was just reset and this device is new. The idea is to ask David on the phone already on file.
                 </p>
               </div>
               <button
                 onClick={triggerTrustedDeviceAlert}
                 className="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs cursor-pointer mt-2"
               >
-                Switch to David's Trusted Phone &rarr;
+                Go to David's own phone &rarr;
               </button>
             </div>
           )}
@@ -491,11 +497,11 @@ export function SenderPhone() {
               </div>
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-teal-800 bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-200">
-                  David's Primary Phone (At Home)
+                  David's own phone
                 </span>
                 <h4 className="text-sm font-bold text-slate-900 mt-1">Did you attempt this transfer?</h4>
                 <p className="text-[11px] text-slate-600 mt-1">
-                  A wire of <strong className="text-slate-900">$9,200.00</strong> was attempted from an unrecognized IP following a password reset.
+                  A wire of <strong className="text-slate-900">$9,200.00</strong> was started from a new device after a password reset.
                 </p>
               </div>
               <div className="space-y-2 pt-2">
@@ -503,8 +509,8 @@ export function SenderPhone() {
                   onClick={lockCompromisedAccount}
                   className="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs cursor-pointer shadow-sm flex items-center justify-center gap-1.5"
                 >
-                  <span>🚨</span>
-                  <span>NOT ME! Freeze My Account</span>
+                  <span>🛑</span>
+                  <span>Not me. Freeze my account</span>
                 </button>
               </div>
             </div>
@@ -517,11 +523,11 @@ export function SenderPhone() {
               </div>
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                  Account Secured
+                  Account frozen
                 </span>
-                <h4 className="text-base font-black text-slate-900 mt-1.5">Takeover Defeated!</h4>
+                <h4 className="text-base font-black text-slate-900 mt-1.5">David stopped the transfer</h4>
                 <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                  Attacker expelled. Credentials invalidated. <strong className="text-slate-900">$9,200.00</strong> was retained safely in David's account.
+                  The account is frozen in this story. <strong className="text-slate-900">$9,200.00</strong> did not leave David's account.
                 </p>
               </div>
               <button

@@ -8,6 +8,19 @@ export const CHALLENGE_WORDS = {
 
 export const VISUAL_WORD_OPTIONS = ['harbor', 'golden', 'violet', 'river', 'seven', 'castle']
 
+/** Members whose transfer uses the two-sided word check. */
+const TWO_SIDED = ['M1001', 'M1003']
+
+/** What Auto-Play does for each member: [the step it expects to be on, the action to run]. */
+const STORIES = {
+  M1001: [['TRANSFER_FORM', 'triggerTransfer'], ['SENDER_VERIFYING', 'verifySenderNow'], ['SENDER_DONE_WAITING_RECEIVER', 'verifyRecipientLater'], ['REVIEW_DECISION', 'senderCancelScam']],
+  M1002: [['TRANSFER_FORM', 'triggerTransfer'], ['QUESTIONNAIRE', 'answerJobQuestion', 'supplies'], ['SCAM_WARNING', 'senderCancelScam']],
+  M1003: [['TRANSFER_FORM', 'triggerTransfer'], ['SENDER_VERIFYING', 'verifySenderNow'], ['SENDER_DONE_WAITING_RECEIVER', 'verifyRecipientLater'], ['REVIEW_DECISION', 'bothApproveTransfer']],
+  M1004: [['TRANSFER_FORM', 'triggerTransfer'], ['ATO_FREEZE', 'triggerTrustedDeviceAlert'], ['TRUSTED_DEVICE_ALERT', 'lockCompromisedAccount']],
+}
+const STORY_STEP_MS = 2500
+let storyTimer = null
+
 export const useVoiceGuardStore = create((set, get) => ({
   activeTab: 'demo',
   setActiveTab: (tab) => set({ activeTab: tab }),
@@ -34,6 +47,8 @@ export const useVoiceGuardStore = create((set, get) => ({
 
   isAccessibilityMode: false,
   selectedVisualWords: [],
+  visualWordError: false,
+  isAutoPlaying: false,
 
   // Cognitive Hook & Acoustic Time-of-Flight State
   isReverseChallenge: false,
@@ -56,6 +71,7 @@ export const useVoiceGuardStore = create((set, get) => ({
   selectPersona: (personaId) => {
     const persona = PERSONAS_BY_ID[personaId]
     if (!persona) return
+    clearTimeout(storyTimer)
 
     set({
       currentPersonaId: personaId,
@@ -65,6 +81,8 @@ export const useVoiceGuardStore = create((set, get) => ({
       watermarkVerified: false,
       isAccessibilityMode: false,
       selectedVisualWords: [],
+      visualWordError: false,
+      isAutoPlaying: false,
       checks: {
         check1_risk: 'IDLE',
         check2_senderVoice: 'IDLE',
@@ -158,11 +176,10 @@ export const useVoiceGuardStore = create((set, get) => ({
   senderCancelScam: () => {
     set({
       scenarioStep: 'OUTCOME_CANCELLED',
+      // Keep the earlier results as they were: some transfers are stopped before the word check
       checks: {
-        check1_risk: 'FLAGGED',
-        check2_senderVoice: 'PASSED',
-        check3_watermark: 'PASSED',
-        check4_recipient: 'CANCELLED',
+        ...get().checks,
+        check4_recipient: get().checks.check4_recipient === 'PASSED' ? 'PASSED' : 'CANCELLED',
         check5_disclosure: 'SCAM_STOPPED',
       },
     })
@@ -186,14 +203,19 @@ export const useVoiceGuardStore = create((set, get) => ({
 
   // Accessibility Visual Tap
   enableAccessibilityMode: () => {
-    set({ isAccessibilityMode: true, selectedVisualWords: [] })
+    set({ isAccessibilityMode: true, selectedVisualWords: [], visualWordError: false })
   },
 
   tapVisualWord: (word) => {
-    const { selectedVisualWords, verifySenderNow } = get()
-    if (selectedVisualWords.includes(word)) return
+    const { selectedVisualWords, verifySenderNow, isReverseChallenge } = get()
+    if (selectedVisualWords.includes(word) || selectedVisualWords.length === 3) return
+    const expected = isReverseChallenge ? [...CHALLENGE_WORDS.sender].reverse() : CHALLENGE_WORDS.sender
+    if (word !== expected[selectedVisualWords.length]) {
+      set({ selectedVisualWords: [], visualWordError: true })
+      return
+    }
     const next = [...selectedVisualWords, word]
-    set({ selectedVisualWords: next })
+    set({ selectedVisualWords: next, visualWordError: false })
     if (next.length === 3) {
       setTimeout(() => verifySenderNow(), 400)
     }
@@ -204,7 +226,7 @@ export const useVoiceGuardStore = create((set, get) => ({
     if (answer === 'supplies') {
       set({ scenarioStep: 'SCAM_WARNING' })
     } else {
-      set({ scenarioStep: 'OUTCOME_APPROVED' })
+      set({ scenarioStep: 'OUTCOME_APPROVED', checks: { ...get().checks, check5_disclosure: 'RELEASED' } })
     }
   },
 
@@ -214,7 +236,39 @@ export const useVoiceGuardStore = create((set, get) => ({
   },
 
   lockCompromisedAccount: () => {
-    set({ scenarioStep: 'OUTCOME_LOCKED' })
+    set({ scenarioStep: 'OUTCOME_LOCKED', checks: { ...get().checks, check5_disclosure: 'SCAM_STOPPED' } })
+  },
+
+  // Go straight to one part of the two-sided check
+  simulateRecipientBusy: () => {
+    const { currentPersonaId, selectPersona } = get()
+    selectPersona(TWO_SIDED.includes(currentPersonaId) ? currentPersonaId : 'M1001')
+    get().triggerTransfer()
+    get().verifySenderNow()
+  },
+
+  showWordTapping: () => {
+    const { currentPersonaId, selectPersona } = get()
+    selectPersona(TWO_SIDED.includes(currentPersonaId) ? currentPersonaId : 'M1001')
+    get().triggerTransfer()
+    get().enableAccessibilityMode()
+  },
+
+  // Play the selected member's story. Stops if the visitor takes over.
+  autoPlayDemo: () => {
+    const { currentPersonaId, selectPersona } = get()
+    selectPersona(currentPersonaId)
+    set({ isAutoPlaying: true, isExternalSpeakerAttack: false, timeOfFlightDistance: 13.8 })
+    const story = STORIES[currentPersonaId]
+    const play = (i) => {
+      if (i === story.length || get().scenarioStep !== story[i][0]) {
+        set({ isAutoPlaying: false })
+        return
+      }
+      get()[story[i][1]](story[i][2])
+      storyTimer = setTimeout(() => play(i + 1), STORY_STEP_MS)
+    }
+    storyTimer = setTimeout(() => play(0), 800)
   },
 
   // Reset

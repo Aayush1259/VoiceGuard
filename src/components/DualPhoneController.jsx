@@ -6,28 +6,28 @@ export function DualPhoneController() {
   const {
     currentPersonaId,
     selectPersona,
-    triggerTransfer,
-    answerBothCalls,
+    scenarioStep,
     resetDemo,
     autoPlayDemo,
     isAutoPlaying,
     simulateRecipientBusy,
-    enableAccessibilityMode,
+    showWordTapping,
     isAccessibilityMode,
-    isAsyncHold,
     isReverseChallenge,
     toggleReverseChallenge,
     isExternalSpeakerAttack,
     toggleExternalSpeakerAttack,
   } = useVoiceGuardStore()
 
+  const isAsyncHold = scenarioStep === 'SENDER_DONE_WAITING_RECEIVER'
+
   const personaMeta = {
     M1001: {
       type: 'Impersonation Scam',
       amount: '$8,500 Wire',
-      threatPill: 'Threat: Coercive Safe Vault Script',
-      defensePill: 'Defense: 3-Word Break + Escrow Hold',
-      outcomePill: 'Outcome: Eleanor Cancels ($8,500 Saved)',
+      threatPill: 'Risk: Told to move money to a "safe vault"',
+      defensePill: 'Response: Hold + 3 words',
+      outcomePill: 'Story ends: Eleanor cancels',
       glow: 'from-amber-500/10 via-rose-500/5 to-teal-500/10',
       activeBorder: 'border-amber-400 ring-2 ring-amber-400/20',
       avatarBg: 'bg-amber-100 text-amber-800',
@@ -35,9 +35,9 @@ export function DualPhoneController() {
     M1002: {
       type: 'Fake Check Scam',
       amount: '$1,800 Instant',
-      threatPill: 'Threat: Counterfeit Remote Job Check',
-      defensePill: 'Defense: Question Hook + 24h Buffer',
-      outcomePill: 'Outcome: Intercepted Before Bounce',
+      threatPill: 'Risk: Fake check from a remote job',
+      defensePill: 'Response: Asks what the money is for',
+      outcomePill: 'Story ends: Marcus sees the warning',
       glow: 'from-indigo-500/10 via-purple-500/5 to-teal-500/10',
       activeBorder: 'border-indigo-400 ring-2 ring-indigo-400/20',
       avatarBg: 'bg-indigo-100 text-indigo-800',
@@ -45,9 +45,9 @@ export function DualPhoneController() {
     M1003: {
       type: 'Legitimate Remodel',
       amount: '$6,500 Wire',
-      threatPill: 'Threat: First-Time High Value Payee',
-      defensePill: 'Defense: Fast Dual Check (40s)',
-      outcomePill: 'Outcome: Funds Cleared Smoothly',
+      threatPill: 'Risk: First large payment to this person',
+      defensePill: 'Response: Both sides check',
+      outcomePill: 'Story ends: Sarah approves',
       glow: 'from-teal-500/10 via-emerald-500/5 to-cyan-500/10',
       activeBorder: 'border-teal-500 ring-2 ring-teal-500/20',
       avatarBg: 'bg-teal-100 text-teal-800',
@@ -55,9 +55,9 @@ export function DualPhoneController() {
     M1004: {
       type: 'Account Takeover',
       amount: '$9,200 Crypto',
-      threatPill: 'Threat: 2 AM Stolen Password + New IP',
-      defensePill: 'Defense: Trusted Hardware Lock',
-      outcomePill: 'Outcome: Intruder Blocked & Alert Sent',
+      threatPill: 'Risk: Password reset at 2:40 AM',
+      defensePill: 'Response: Asks David on his own phone',
+      outcomePill: 'Story ends: David freezes the account',
       glow: 'from-rose-500/10 via-red-500/5 to-amber-500/10',
       activeBorder: 'border-rose-400 ring-2 ring-rose-400/20',
       avatarBg: 'bg-rose-100 text-rose-800',
@@ -72,11 +72,11 @@ export function DualPhoneController() {
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
             <h2 className="text-sm font-bold text-slate-900 tracking-tight">
-              Interactive Fraud Defense Simulator
+              Try the demo
             </h2>
           </div>
           <p className="text-xs text-slate-600 mt-0.5">
-            Select an official member persona to watch the dual-phone intervention in real time.
+            Pick a made-up member, then press Auto-Play or use the phones yourself. Every check is acted out.
           </p>
         </div>
 
@@ -93,15 +93,12 @@ export function DualPhoneController() {
             }`}
           >
             <span className="text-xs">▶</span>
-            <span>{isAutoPlaying ? 'Simulating Story...' : 'Auto-Play Story'}</span>
+            <span>{isAutoPlaying ? 'Playing...' : 'Auto-Play Story'}</span>
           </button>
 
           {/* Test Recipient Busy */}
           <button
-            onClick={() => {
-              triggerTransfer()
-              setTimeout(() => simulateRecipientBusy(), 600)
-            }}
+            onClick={simulateRecipientBusy}
             className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
               isAsyncHold
                 ? 'bg-amber-500 text-white shadow-sm font-bold scale-[1.02]'
@@ -109,18 +106,12 @@ export function DualPhoneController() {
             }`}
           >
             <span>⏳</span>
-            <span>Recipient Busy (4-Hr Hold)</span>
+            <span>Recipient busy</span>
           </button>
 
           {/* Test Accessibility Mode */}
           <button
-            onClick={() => {
-              triggerTransfer()
-              setTimeout(() => {
-                answerBothCalls()
-                enableAccessibilityMode()
-              }, 600)
-            }}
+            onClick={showWordTapping}
             className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
               isAccessibilityMode
                 ? 'bg-indigo-600 text-white shadow-sm font-bold scale-[1.02]'
@@ -128,7 +119,7 @@ export function DualPhoneController() {
             }`}
           >
             <span>♿</span>
-            <span>Ill / Mute Mode</span>
+            <span>Cannot speak</span>
           </button>
 
           {/* Cognitive Hook Toggle */}
@@ -139,10 +130,10 @@ export function DualPhoneController() {
                 ? 'bg-amber-500 text-white shadow-xs font-bold'
                 : 'bg-slate-100 hover:bg-slate-200/80 text-slate-700'
             }`}
-            title="Toggle Reverse Word Cognitive Sanity Challenge"
+            title="Ask for the words in reverse order"
           >
             <span>🧠</span>
-            <span>Reverse Hook: {isReverseChallenge ? 'ON' : 'OFF'}</span>
+            <span>Words in reverse: {isReverseChallenge ? 'On' : 'Off'}</span>
           </button>
 
           {/* Time-of-Flight Acoustic Distance Toggle */}
@@ -153,10 +144,10 @@ export function DualPhoneController() {
                 ? 'bg-rose-600 text-white shadow-xs font-bold animate-pulse'
                 : 'bg-slate-100 hover:bg-slate-200/80 text-slate-700'
             }`}
-            title="Toggle Ultrasonic Speaker-to-Mic Distance Check"
+            title="Show what the idea would do with a voice played from another speaker"
           >
             <span>📡</span>
-            <span>ToF: {isExternalSpeakerAttack ? '210cm (Attack Flagged)' : '13.8cm (Normal)'}</span>
+            <span>Played-back voice: {isExternalSpeakerAttack ? 'On' : 'Off'}</span>
           </button>
 
           <button
@@ -223,7 +214,7 @@ export function DualPhoneController() {
       <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white p-3.5 sm:p-4 rounded-2xl shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[10px] font-bold font-mono px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-            {currentPersonaId} ACTIVE SCENARIO
+            {currentPersonaId} SCENARIO
           </span>
           <span className="font-bold text-sm text-white">
             {personaMeta.type} &bull; {personaMeta.amount}

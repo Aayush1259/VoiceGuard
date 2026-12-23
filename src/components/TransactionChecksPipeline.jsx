@@ -9,46 +9,48 @@ export function TransactionChecksPipeline() {
   const steps = [
     {
       num: '01',
-      name: 'Sentry Score',
-      tag: 'Pre-Auth Gate',
+      name: 'Hold',
+      tag: 'Payment paused',
       status: checks.check1_risk,
       active: checks.check1_risk === 'FLAGGED',
-      badge: checks.check1_risk === 'FLAGGED' ? 'Vault Hold Engaged' : 'Baseline Scored',
+      badge: checks.check1_risk === 'FLAGGED' ? 'On hold' : 'Not started',
       color: checks.check1_risk === 'FLAGGED' ? 'border-amber-400 bg-amber-500/10 text-amber-900' : 'border-slate-200 text-slate-600',
       icon: checks.check1_risk === 'FLAGGED' ? '🔒' : '⚡',
     },
     {
       num: '02',
-      name: 'Spoken Challenge',
-      tag: 'Sender Verified NOW',
+      name: 'Three words',
+      tag: 'Sender, now',
       status: checks.check2_senderVoice,
       active: checks.check2_senderVoice === 'PASSED',
-      badge: checks.check2_senderVoice === 'PASSED' ? 'Words Verified ✓' : 'Awaiting Audio',
+      badge: checks.check2_senderVoice === 'PASSED' ? 'Done (acted out)' : 'Not done',
       color: checks.check2_senderVoice === 'PASSED' ? 'border-teal-500 bg-teal-500/10 text-teal-900' : 'border-slate-200 text-slate-600',
       icon: checks.check2_senderVoice === 'PASSED' ? '✓' : '🎙️',
     },
     {
       num: '03',
-      name: 'DeepMark Watermark',
-      tag: 'Hardware Attestation',
+      name: 'Sound check',
+      tag: 'Future idea',
       status: checks.check3_watermark,
       active: checks.check3_watermark === 'PASSED',
-      badge: checks.check3_watermark === 'PASSED' ? 'Ultrasonic Pass ✓' : 'Awaiting Ingestion',
+      badge: checks.check3_watermark === 'PASSED' ? 'Done (acted out)' : 'Not done',
       color: checks.check3_watermark === 'PASSED' ? 'border-indigo-500 bg-indigo-500/10 text-indigo-900' : 'border-slate-200 text-slate-600',
       icon: checks.check3_watermark === 'PASSED' ? '✓' : '🛡️',
     },
     {
       num: '04',
-      name: 'Payee Verification',
-      tag: 'Asynch (Up to 4h)',
+      name: 'Recipient check',
+      tag: 'Within 4 hours',
       status: checks.check4_recipient,
       active: checks.check4_recipient === 'PASSED' || checks.check4_recipient === 'WAITING_ASYNC',
       badge:
         checks.check4_recipient === 'PASSED'
-          ? 'Payee Verified ✓'
+          ? 'Done (acted out)'
           : checks.check4_recipient === 'WAITING_ASYNC'
-          ? 'Pending (4-Hr Window)'
-          : 'Pending Sender',
+          ? 'Waiting'
+          : checks.check4_recipient === 'CANCELLED'
+          ? 'Not needed'
+          : 'Not started',
       color:
         checks.check4_recipient === 'PASSED'
           ? 'border-emerald-500 bg-emerald-500/10 text-emerald-900'
@@ -59,16 +61,16 @@ export function TransactionChecksPipeline() {
     },
     {
       num: '05',
-      name: 'Pre-Release Reality',
-      tag: 'Final Settlement Decision',
+      name: 'Who is being paid',
+      tag: 'Final decision',
       status: checks.check5_disclosure,
       active: checks.check5_disclosure !== 'IDLE',
       badge:
         checks.check5_disclosure === 'SCAM_STOPPED'
-          ? '🛑 Scam Cancelled'
+          ? 'Stopped'
           : checks.check5_disclosure === 'RELEASED'
-          ? '✓ Funds Released'
-          : 'Pending Final Gate',
+          ? 'Released'
+          : 'Not decided',
       color:
         checks.check5_disclosure === 'SCAM_STOPPED'
           ? 'border-rose-500 bg-rose-500/15 text-rose-900'
@@ -86,14 +88,14 @@ export function TransactionChecksPipeline() {
         <div className="flex items-center gap-2">
           <div className="w-2.5 h-2.5 rounded-full bg-teal-500 animate-pulse"></div>
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-teal-800">
-            Real-Time Pre-Settlement Defense Gate Pipeline
+            Steps before the money moves
           </span>
         </div>
 
         <div className="flex items-center gap-2 text-xs font-mono">
-          <span className="text-slate-600">Target Transfer:</span>
+          <span className="text-slate-600">Transfer:</span>
           <span className="font-bold text-slate-900 bg-white px-2.5 py-0.5 rounded-full border border-slate-200 shadow-xs">
-            ${persona.transferAmount.toLocaleString()} Wire
+            ${persona.transferAmount.toLocaleString()}
           </span>
         </div>
       </div>
