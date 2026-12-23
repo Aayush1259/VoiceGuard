@@ -1,9 +1,10 @@
 # VoiceGuard: Architecture & System Design Document
 
-**System:** VoiceGuard™ Enterprise Protocol  
+> **Student design exercise from HuskyHacks 2026.** This describes an imagined product, not one that exists. Sound Credit Union did not write, approve or adopt it. Numbers, speeds and legal statements here are goals or assumptions that nobody has tested or reviewed. The [README](README.md) says what the demo really does.
+
+**Project:** VoiceGuard  
 **Repository:** [Aayush1259/VoiceGuard](https://github.com/Aayush1259/VoiceGuard)  
-**Target Financial Institution:** Sound Credit Union  
-**Architecture Classification:** Pre-Settlement Escrow & Zero-Audio Acoustic Gateway  
+**Status:** Student concept, not built  
 **Date:** October 2026  
 
 ---
@@ -137,4 +138,4 @@ sequenceDiagram
 
 1. **Non-Repudiation:** Transactions are tied to hardware cryptographic keys in the mobile phone's Secure Enclave.
 2. **Anti-Deepfake Guarantee:** Pure software deepfakes cannot generate the physical acoustic loopback between phone speaker and microphone.
-3. **Zero Audio Liability:** 100% compliant with **Washington RCW 19.375** and **UCC Article 4A**. No voiceprints, no stored audio, no privacy litigation exposure.
+3. **Zero Audio Liability:** Designed with **Washington RCW 19.375** and **UCC Article 4A** in mind, not reviewed by a lawyer. No voiceprints, no stored audio, no privacy litigation exposure.

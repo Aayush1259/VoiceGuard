@@ -1,8 +1,10 @@
 # VoiceGuard: Technical Requirements Document (TRD)
 
-**System:** VoiceGuard™ Enterprise Protocol  
+> **Student design exercise from HuskyHacks 2026.** This describes an imagined product, not one that exists. Sound Credit Union did not write, approve or adopt it. Numbers, speeds and legal statements here are goals or assumptions that nobody has tested or reviewed. The [README](README.md) says what the demo really does.
+
+**Project:** VoiceGuard  
 **Repository:** [Aayush1259/VoiceGuard](https://github.com/Aayush1259/VoiceGuard)  
-**Classification:** Financial Tier-1 Security Infrastructure  
+**Status:** Student concept, not built  
 **Version:** 2.1  
 **Date:** October 2026  
 

@@ -1,9 +1,10 @@
 # VoiceGuard: Product Requirements Document (PRD)
 
-**Organization:** Sound Credit Union  
-**Product:** VoiceGuard™ Enterprise Pre-Authorization & Impersonation Defense Protocol  
+> **Student design exercise from HuskyHacks 2026.** This describes an imagined product, not one that exists. Sound Credit Union did not write, approve or adopt it. Numbers, speeds and legal statements here are goals or assumptions that nobody has tested or reviewed. The [README](README.md) says what the demo really does.
+
+**Project:** VoiceGuard  
 **Version:** 2.1  
-**Status:** Approved for Core Integration  
+**Status:** Student concept, not built  
 **Date:** October 2026  
 
 ---
