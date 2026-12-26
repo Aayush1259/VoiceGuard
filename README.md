@@ -60,8 +60,7 @@ Built with React, Vite, Tailwind CSS and Zustand.
 
 ## Design documents
 
-These describe the full idea, including parts that are not built:
-[product](PRD.md) · [technical](TRD.md) · [architecture](ARCHITECTURE.md) · [security](SECURITY.md)
+[What it should do and what is unknown](PRD.md) · [How it works and why](TRD.md)
 
 ## Licence
 
