@@ -135,7 +135,7 @@ export function TransactionChecksPipeline() {
       {checks.check1_risk !== 'IDLE' && (
         <div className="text-xs text-slate-700 bg-white/70 border border-slate-200 rounded-2xl p-3" aria-live="polite">
           <p className="font-bold text-slate-900">
-            {score} risk points. {tier.id === 'GREEN' ? 'Sent at once' : tier.id === 'AMBER' ? 'Held until both sides check' : 'Held for the bank to review'}
+            {score} risk points. {tier.id === 'GREEN' ? 'Sent at once' : tier.id === 'AMBER' ? 'Held until the checks are done' : 'Held for the bank to review'}
           </p>
           {fired.length > 0 ? (
             <ul className="mt-1 space-y-0.5">
