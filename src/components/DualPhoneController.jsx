@@ -62,6 +62,16 @@ export function DualPhoneController() {
       activeBorder: 'border-rose-400 ring-2 ring-rose-400/20',
       avatarBg: 'bg-rose-100 text-rose-800',
     },
+    M1005: {
+      type: 'Everyday Payment',
+      amount: '$120 Transfer',
+      threatPill: 'Risk: Nothing unusual',
+      defensePill: 'Response: No questions',
+      outcomePill: 'Story ends: Sent at once',
+      glow: 'from-teal-500/10 via-emerald-500/5 to-cyan-500/10',
+      activeBorder: 'border-teal-500 ring-2 ring-teal-500/20',
+      avatarBg: 'bg-teal-100 text-teal-800',
+    },
   }[currentPersonaId]
 
   return (
@@ -160,7 +170,7 @@ export function DualPhoneController() {
       </div>
 
       {/* Modern Floating Persona Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5">
         {PERSONAS.map((p) => {
           const isSelected = currentPersonaId === p.id
           const meta = personaMeta[p.id]

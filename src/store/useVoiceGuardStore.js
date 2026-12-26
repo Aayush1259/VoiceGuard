@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { PERSONAS_BY_ID } from '../data/personas.js'
+import { assess } from '../logic/risk.js'
 
 export const CHALLENGE_WORDS = {
   sender: ['harbor', 'violet', 'seven'],
@@ -17,6 +18,7 @@ const STORIES = {
   M1002: [['TRANSFER_FORM', 'triggerTransfer'], ['QUESTIONNAIRE', 'answerJobQuestion', 'supplies'], ['SCAM_WARNING', 'senderCancelScam']],
   M1003: [['TRANSFER_FORM', 'triggerTransfer'], ['SENDER_VERIFYING', 'verifySenderNow'], ['SENDER_DONE_WAITING_RECEIVER', 'verifyRecipientLater'], ['REVIEW_DECISION', 'bothApproveTransfer']],
   M1004: [['TRANSFER_FORM', 'triggerTransfer'], ['ATO_FREEZE', 'triggerTrustedDeviceAlert'], ['TRUSTED_DEVICE_ALERT', 'lockCompromisedAccount']],
+  M1005: [['TRANSFER_FORM', 'triggerTransfer']],
 }
 const STORY_STEP_MS = 2500
 let storyTimer = null
@@ -98,7 +100,20 @@ export const useVoiceGuardStore = create((set, get) => ({
   // =========================================================================
   triggerTransfer: () => {
     const { currentPersonaId } = get()
-    if (currentPersonaId === 'M1002') {
+    const { tier } = assess(PERSONAS_BY_ID[currentPersonaId].signals)
+    if (tier.id === 'GREEN') {
+      // Nothing unusual: no hold and no questions
+      set({
+        scenarioStep: 'OUTCOME_APPROVED',
+        checks: {
+          check1_risk: 'CLEAR',
+          check2_senderVoice: 'IDLE',
+          check3_watermark: 'IDLE',
+          check4_recipient: 'IDLE',
+          check5_disclosure: 'RELEASED',
+        },
+      })
+    } else if (currentPersonaId === 'M1002') {
       set({
         scenarioStep: 'QUESTIONNAIRE',
         checks: {

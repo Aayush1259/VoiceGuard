@@ -27,14 +27,14 @@ VoiceGuard looks at that moment, between pressing Send and the money leaving.
 The recipient can check later, so both people do not need to be online together. Someone who
 cannot speak can tap words instead.
 
-There are four made-up members in the demo, each with a different situation. Pick one and press Send.
+There are five made-up members in the demo, each with a different situation. Pick one and press Send.
 
 ## What is real and what is acted out
 
 | Part | In this demo |
 | --- | --- |
 | Screens and steps | Work in the browser |
-| Risk check | Acted out. Every transfer in the demo is held. A simple points system is in `src/logic/risk.js`, but the screens do not use it yet |
+| Risk check | Real, but simple. Points in `src/logic/risk.js` decide whether a transfer is sent, held or passed to the bank, and the reasons are shown. The warning signs of each member are set by hand, and the points are a guess, not learned from real scams |
 | Spoken words | Acted out. The microphone is never used, and the three words are always the same |
 | High-pitched tone and distance check | Acted out. No sound is played or measured |
 | Face ID, notifications, signed receipts | Pictures and text only |
@@ -53,6 +53,7 @@ cd VoiceGuard
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # finished site in dist/
+npm test           # risk points and every story
 ```
 
 Built with React, Vite, Tailwind CSS and Zustand.

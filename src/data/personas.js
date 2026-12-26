@@ -1,5 +1,5 @@
 /**
- * Made-up Member Personas (M1001–M1004) and Legitimate Look-Alike.
+ * Made-up Member Personas (M1001–M1005) and Legitimate Look-Alike.
  * Models authorized push scams, check fraud, legitimate remodels, and account takeovers.
  */
 export const PERSONAS = [
@@ -62,6 +62,21 @@ export const PERSONAS = [
     signals: ['passwordReset', 'contactDetailsChanged', 'newlyEnrolledRecipient', 'amountAboveNormal', 'unusualHour'],
     expectedOutcome: 'The transfer is held and David is asked on the phone that was already on file. In this story, David freezes the account.',
     avatar: '⚠️'
+  },
+  {
+    id: 'M1005',
+    name: 'Grace Lee',
+    role: 'Everyday Member',
+    memberSince: '2019 (7 yrs)',
+    scenarioType: 'Everyday Payment (No Risk Signs)',
+    description: 'Grace sends her sister $120 for groceries, as she does most weeks.',
+    transferAmount: 120,
+    recipient: 'Anna Lee',
+    rail: 'Internal Transfer',
+    baselineAvg: 110,
+    signals: [],
+    expectedOutcome: 'Nothing looks unusual, so the money moves at once and nobody is asked anything.',
+    avatar: '🛒'
   }
 ]
 

@@ -1,10 +1,13 @@
 import React from 'react'
 import { useVoiceGuardStore } from '../store/useVoiceGuardStore.js'
 import { PERSONAS_BY_ID } from '../data/personas.js'
+import { assess, THRESHOLDS } from '../logic/risk.js'
 
 export function TransactionChecksPipeline() {
   const { checks, currentPersonaId } = useVoiceGuardStore()
   const persona = PERSONAS_BY_ID[currentPersonaId] || PERSONAS_BY_ID['M1001']
+
+  const { score, tier, fired } = assess(persona.signals)
 
   const steps = [
     {
@@ -13,7 +16,7 @@ export function TransactionChecksPipeline() {
       tag: 'Payment paused',
       status: checks.check1_risk,
       active: checks.check1_risk === 'FLAGGED',
-      badge: checks.check1_risk === 'FLAGGED' ? 'On hold' : 'Not started',
+      badge: checks.check1_risk === 'FLAGGED' ? `On hold, ${score} points` : checks.check1_risk === 'CLEAR' ? 'No hold needed' : 'Not started',
       color: checks.check1_risk === 'FLAGGED' ? 'border-amber-400 bg-amber-500/10 text-amber-900' : 'border-slate-200 text-slate-600',
       icon: checks.check1_risk === 'FLAGGED' ? '🔒' : '⚡',
     },
@@ -127,6 +130,25 @@ export function TransactionChecksPipeline() {
           </div>
         ))}
       </div>
+
+      {/* Why the payment was held, or not */}
+      {checks.check1_risk !== 'IDLE' && (
+        <div className="text-xs text-slate-700 bg-white/70 border border-slate-200 rounded-2xl p-3" aria-live="polite">
+          <p className="font-bold text-slate-900">
+            {score} risk points. {tier.id === 'GREEN' ? 'Sent at once' : tier.id === 'AMBER' ? 'Held until both sides check' : 'Held for the bank to review'}
+          </p>
+          {fired.length > 0 ? (
+            <ul className="mt-1 space-y-0.5">
+              {fired.map((s) => (
+                <li key={s.id}>+{s.weight}: {s.reason}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-1">Nothing about this payment is unusual.</p>
+          )}
+          <p className="mt-1 text-slate-600">Held from {THRESHOLDS.AMBER} points, sent to the bank from {THRESHOLDS.RED}. The points are a guess, not learned from real scams.</p>
+        </div>
+      )}
     </div>
   )
 }
