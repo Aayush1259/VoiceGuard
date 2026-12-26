@@ -10,8 +10,6 @@
  * weight: points added to the risk score when the signal fires.
  * reason: plain-English reason code shown to members and staff.
  */
-export const SIGNAL_GROUPS = ['Transactional', 'Behavioral', 'Contextual']
-
 export const SIGNALS = [
   // Transactional
   { id: 'firstTimeRecipient', group: 'Transactional', label: 'First-time recipient', weight: 15, source: 'kit',
@@ -45,10 +43,3 @@ export const SIGNALS = [
 ]
 
 export const SIGNALS_BY_ID = Object.fromEntries(SIGNALS.map((s) => [s.id, s]))
-
-/** One-click presets for the presenter. */
-export const PRESETS = [
-  { id: 'normal', label: 'Normal day', signals: [] },
-  { id: 'scam', label: 'Scam pattern', signals: ['firstTimeRecipient', 'amountAboveNormal', 'roundUrgentAmount'] },
-  { id: 'takeover', label: 'Takeover pattern', signals: ['passwordReset', 'contactDetailsChanged', 'newlyEnrolledRecipient', 'amountAboveNormal'] },
-]
