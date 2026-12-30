@@ -57,7 +57,7 @@ export function Footer() {
         {/* Bottom Metadata & Compliance Strip */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <span>HuskyHacks 2026 student prototype</span>
+            <span>HuskyHack 2026 student prototype</span>
             <span>&bull;</span>
             <span>Not a Sound Credit Union product</span>
             <span>&bull;</span>

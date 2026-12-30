@@ -5,9 +5,9 @@ people check it, and show who is really being paid before any money moves.
 
 **Try it:** [aayush1259.github.io/VoiceGuard](https://aayush1259.github.io/VoiceGuard/)
 
-I took part in HuskyHacks 2026 with a team, and I built this prototype.
+I took part in HuskyHack 2026 with a team, and I built this prototype.
 
-> **Student prototype from HuskyHacks 2026.** It is not a Sound Credit Union product and is not
+> **Student prototype from HuskyHack 2026.** It is not a Sound Credit Union product and is not
 > endorsed by them. All people, accounts and payments are made up. The legal notes are design
 > goals, not a compliance review.
 

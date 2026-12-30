@@ -18,7 +18,7 @@ export function App() {
   return (
     <div className="min-h-screen bg-slate-100 text-slate-800 flex flex-col font-sans antialiased">
       <p className="bg-amber-100 text-amber-950 text-center text-xs font-medium px-4 py-2">
-        Student prototype from HuskyHacks 2026. Not a Sound Credit Union product. All people and payments are made up. The checks are acted out and the microphone is never used.
+        Student prototype from HuskyHack 2026. Not a Sound Credit Union product. All people and payments are made up. The checks are acted out and the microphone is never used.
       </p>
       <Header />
 

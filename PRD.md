@@ -1,6 +1,6 @@
 # VoiceGuard: product requirements
 
-Updated December 26, 2026. Student prototype from HuskyHacks 2026. It is not a Sound Credit Union product.
+Updated December 26, 2026. Student prototype from HuskyHack 2026. It is not a Sound Credit Union product.
 
 ## The problem
 
